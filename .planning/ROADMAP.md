@@ -24,6 +24,15 @@
 
 **Goal:** Project setup, authentication, and household creation working end-to-end.
 
+**Plans:** 5 plans in 3 waves
+
+Plans:
+- [ ] 01-01-PLAN.md — Project setup, dependencies, Supabase client (Wave 1)
+- [ ] 01-02-PLAN.md — Database schema, RLS policies, triggers (Wave 1)
+- [ ] 01-03-PLAN.md — Auth store, navigation shell, protected routes (Wave 2)
+- [ ] 01-04-PLAN.md — Auth screens: sign-in, sign-up, password reset (Wave 3)
+- [ ] 01-05-PLAN.md — Household creation, profile editing, settings (Wave 3)
+
 **Requirements:**
 - AUTH-01: User can sign up with email and password
 - AUTH-02: User can log in and stay logged in across sessions
@@ -41,8 +50,6 @@
 3. User can reset password and log in with new password
 4. Household is created with user as owner
 5. Profile displays user's name and avatar
-
-**Estimated Plans:** 3-4
 
 ---
 
@@ -233,4 +240,4 @@ Phase 3: Voice   Phase 4: Partner ───────────────�
 ---
 
 *Roadmap created: January 2025*
-*Last updated: January 2025*
+*Last updated: January 2026 (Phase 1 planned)*
