@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HOO Brand Palettes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            min-height: 100vh;
+            padding: 48px;
+            transition: background 0.4s ease, color 0.4s ease;
+        }
+
+        /* Dark Theme (Default) */
+        body.dark {
+            background: #0F172A;
+            color: #F8FAFC;
+        }
+
+        /* Light Theme */
+        body.light {
+            background: #F8FAFC;
+            color: #1E293B;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 64px;
+            position: relative;
+        }
+
+        .logo {
+            font-size: 48px;
+            font-weight: 700;
+            letter-spacing: -2px;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #2D9CDB 0%, #F2994A 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            max-width: 500px;
+            margin: 0 auto;
+            transition: color 0.4s ease;
+        }
+
+        body.dark .subtitle { color: #94A3B8; }
+        body.light .subtitle { color: #64748B; }
+
+        /* Theme Toggle Button */
+        .theme-toggle {
+            position: fixed;
+            top: 24px;
+            right: 24px;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 20px;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        body.dark .theme-toggle {
+            background: #1E293B;
+            color: #F8FAFC;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        body.light .theme-toggle {
+            background: #FFFFFF;
+            color: #1E293B;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.05);
+        }
+
+        .theme-toggle .icon {
+            font-size: 18px;
+        }
+
+        .palettes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 32px;
+        }
+
+        .palette-card {
+            border-radius: 24px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s, background 0.4s;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .palette-card:hover {
+            transform: translateY(-8px);
+        }
+
+        /* Dark theme cards */
+        body.dark .palette-card {
+            background: #1E293B;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        body.dark .palette-card:hover {
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Light theme - each card gets its own palette-based background */
+        body.light .palette-card {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        body.light .palette-card:hover {
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        body.light .palette-card[data-palette="1"] {
+            background: linear-gradient(180deg, #FFFFFF 0%, #E0F2FE 100%);
+        }
+
+        body.light .palette-card[data-palette="2"] {
+            background: linear-gradient(180deg, #FFFFFF 0%, #E8EAF6 100%);
+        }
+
+        body.light .palette-card[data-palette="3"] {
+            background: linear-gradient(180deg, #FFFFFF 0%, #EDF2F7 100%);
+        }
+
+        body.light .palette-card[data-palette="4"] {
+            background: linear-gradient(180deg, #FFFFFF 0%, #FDF8F5 100%);
+        }
+
+        body.light .palette-card[data-palette="5"] {
+            background: linear-gradient(180deg, #FFFFFF 0%, #F0F9FF 100%);
+        }
+
+        .palette-preview {
+            height: 180px;
+            display: flex;
+            position: relative;
+        }
+
+        .palette-preview .color {
+            flex: 1;
+            transition: flex 0.3s;
+        }
+
+        .palette-card:hover .color:nth-child(1),
+        .palette-card:hover .color:nth-child(2) {
+            flex: 1.5;
+        }
+
+        .palette-badge {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(8px);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #FFFFFF;
+        }
+
+        .palette-badge.recommended {
+            background: linear-gradient(135deg, #22C55E 0%, #16A34A 100%);
+        }
+
+        .palette-info {
+            padding: 24px;
+        }
+
+        .palette-number {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            transition: color 0.4s ease;
+        }
+
+        body.dark .palette-number { color: #64748B; }
+        body.light .palette-number { color: #94A3B8; }
+
+        .palette-name {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            transition: color 0.4s ease;
+        }
+
+        /* Light theme - palette names get their primary color */
+        body.light .palette-card[data-palette="1"] .palette-name { color: #2D9CDB; }
+        body.light .palette-card[data-palette="2"] .palette-name { color: #5C6BC0; }
+        body.light .palette-card[data-palette="3"] .palette-name { color: #1A365D; }
+        body.light .palette-card[data-palette="4"] .palette-name { color: #C75B39; }
+        body.light .palette-card[data-palette="5"] .palette-name { color: #0EA5E9; }
+
+        .palette-description {
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 16px;
+            transition: color 0.4s ease;
+        }
+
+        body.dark .palette-description { color: #94A3B8; }
+        body.light .palette-description { color: #64748B; }
+
+        .palette-colors {
+            display: flex;
+            gap: 8px;
+        }
+
+        .color-dot {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            transition: border-color 0.4s ease, transform 0.2s ease;
+        }
+
+        body.dark .color-dot {
+            border: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        body.light .color-dot {
+            border: 2px solid rgba(0, 0, 0, 0.1);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .color-dot:hover {
+            transform: scale(1.15);
+        }
+
+        .palette-keywords {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .keyword {
+            font-size: 11px;
+            padding: 4px 10px;
+            border-radius: 12px;
+            transition: background 0.4s ease, color 0.4s ease;
+        }
+
+        body.dark .keyword {
+            background: rgba(255, 255, 255, 0.1);
+            color: #CBD5E1;
+        }
+
+        /* Light theme - keywords get palette-specific colors */
+        body.light .palette-card[data-palette="1"] .keyword {
+            background: rgba(45, 156, 219, 0.15);
+            color: #1E6A8D;
+        }
+
+        body.light .palette-card[data-palette="2"] .keyword {
+            background: rgba(92, 107, 192, 0.15);
+            color: #3F4D91;
+        }
+
+        body.light .palette-card[data-palette="3"] .keyword {
+            background: rgba(26, 54, 93, 0.15);
+            color: #1A365D;
+        }
+
+        body.light .palette-card[data-palette="4"] .keyword {
+            background: rgba(199, 91, 57, 0.15);
+            color: #8B4025;
+        }
+
+        body.light .palette-card[data-palette="5"] .keyword {
+            background: rgba(14, 165, 233, 0.15);
+            color: #0369A1;
+        }
+
+        .view-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 16px;
+            font-weight: 600;
+            font-size: 14px;
+            transition: color 0.4s ease;
+        }
+
+        body.dark .view-btn { color: #38BDF8; }
+
+        /* Light theme - view buttons get palette colors */
+        body.light .palette-card[data-palette="1"] .view-btn { color: #2D9CDB; }
+        body.light .palette-card[data-palette="2"] .view-btn { color: #5C6BC0; }
+        body.light .palette-card[data-palette="3"] .view-btn { color: #1A365D; }
+        body.light .palette-card[data-palette="4"] .view-btn { color: #C75B39; }
+        body.light .palette-card[data-palette="5"] .view-btn { color: #0EA5E9; }
+
+        .view-btn svg {
+            transition: transform 0.2s;
+        }
+
+        .palette-card:hover .view-btn svg {
+            transform: translateX(4px);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 64px;
+            padding-top: 32px;
+            font-size: 14px;
+            transition: border-color 0.4s ease, color 0.4s ease;
+        }
+
+        body.dark .footer {
+            border-top: 1px solid #334155;
+            color: #64748B;
+        }
+
+        body.light .footer {
+            border-top: 1px solid #E2E8F0;
+            color: #94A3B8;
+        }
+
+        /* Theme indicator text */
+        .theme-label {
+            display: none;
+        }
+
+        @media (min-width: 640px) {
+            .theme-label {
+                display: inline;
+            }
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            body {
+                padding: 24px;
+            }
+
+            .theme-toggle {
+                top: 16px;
+                right: 16px;
+                padding: 10px 16px;
+            }
+
+            .header {
+                margin-bottom: 48px;
+                padding-top: 48px;
+            }
+
+            .logo {
+                font-size: 36px;
+            }
+
+            .palettes-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+        }
+    </style>
+</head>
+<body class="dark">
+    <!-- Theme Toggle Button -->
+    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+        <span class="icon" id="theme-icon">🌙</span>
+        <span class="theme-label" id="theme-label">Dark Mode</span>
+    </button>
+
+    <div class="container">
+        <header class="header">
+            <div class="logo">HOO</div>
+            <p class="subtitle">5 Brand Color Palettes for Home Operations Officers. Click any palette to explore the full visual moodboard.</p>
+        </header>
+
+        <div class="palettes-grid">
+            <!-- Palette 1 -->
+            <a href="palette-1-calm-operations.html" class="palette-card" data-palette="1">
+                <div class="palette-preview">
+                    <div class="color" style="background: #2D9CDB;"></div>
+                    <div class="color" style="background: #F2994A;"></div>
+                    <div class="color" style="background: #68D391;"></div>
+                    <div class="color" style="background: #B794F6;"></div>
+                    <span class="palette-badge recommended">Recommended</span>
+                </div>
+                <div class="palette-info">
+                    <div class="palette-number">Palette 1</div>
+                    <div class="palette-name">Calm Operations</div>
+                    <p class="palette-description">A serene, trustworthy palette that conveys organization without sterility. Teal brings calm, coral adds warmth.</p>
+                    <div class="palette-colors">
+                        <div class="color-dot" style="background: #2D9CDB;" title="#2D9CDB"></div>
+                        <div class="color-dot" style="background: #F2994A;" title="#F2994A"></div>
+                        <div class="color-dot" style="background: #FAFAFA;" title="#FAFAFA"></div>
+                        <div class="color-dot" style="background: #68D391;" title="#68D391"></div>
+                        <div class="color-dot" style="background: #2D3748;" title="#2D3748"></div>
+                    </div>
+                    <div class="palette-keywords">
+                        <span class="keyword">Tranquil</span>
+                        <span class="keyword">Reliable</span>
+                        <span class="keyword">Balanced</span>
+                    </div>
+                    <div class="view-btn">
+                        View Moodboard
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Palette 2 -->
+            <a href="palette-2-modern-equity.html" class="palette-card" data-palette="2">
+                <div class="palette-preview">
+                    <div class="color" style="background: #5C6BC0;"></div>
+                    <div class="color" style="background: #FFB74D;"></div>
+                    <div class="color" style="background: #4DB6AC;"></div>
+                    <div class="color" style="background: #7E57C2;"></div>
+                    <span class="palette-badge">Progressive</span>
+                </div>
+                <div class="palette-info">
+                    <div class="palette-number">Palette 2</div>
+                    <div class="palette-name">Modern Equity</div>
+                    <p class="palette-description">Bold and progressive - signals a new way of thinking about home management. Indigo meets amber for confident partnership.</p>
+                    <div class="palette-colors">
+                        <div class="color-dot" style="background: #5C6BC0;" title="#5C6BC0"></div>
+                        <div class="color-dot" style="background: #FFB74D;" title="#FFB74D"></div>
+                        <div class="color-dot" style="background: #FFFDF7;" title="#FFFDF7"></div>
+                        <div class="color-dot" style="background: #4DB6AC;" title="#4DB6AC"></div>
+                        <div class="color-dot" style="background: #37474F;" title="#37474F"></div>
+                    </div>
+                    <div class="palette-keywords">
+                        <span class="keyword">Confident</span>
+                        <span class="keyword">Intentional</span>
+                        <span class="keyword">Bold</span>
+                    </div>
+                    <div class="view-btn">
+                        View Moodboard
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Palette 3 -->
+            <a href="palette-3-trusted-partner.html" class="palette-card" data-palette="3">
+                <div class="palette-preview">
+                    <div class="color" style="background: #1A365D;"></div>
+                    <div class="color" style="background: #D69E2E;"></div>
+                    <div class="color" style="background: #38A169;"></div>
+                    <div class="color" style="background: #4A5568;"></div>
+                    <span class="palette-badge">Premium</span>
+                </div>
+                <div class="palette-info">
+                    <div class="palette-number">Palette 3</div>
+                    <div class="palette-name">Trusted Partner</div>
+                    <p class="palette-description">A premium, confidence-inspiring palette for the "COO of your home" positioning. Navy conveys competence, gold adds quality.</p>
+                    <div class="palette-colors">
+                        <div class="color-dot" style="background: #1A365D;" title="#1A365D"></div>
+                        <div class="color-dot" style="background: #D69E2E;" title="#D69E2E"></div>
+                        <div class="color-dot" style="background: #FFFFFF;" title="#FFFFFF"></div>
+                        <div class="color-dot" style="background: #38A169;" title="#38A169"></div>
+                        <div class="color-dot" style="background: #1A202C;" title="#1A202C"></div>
+                    </div>
+                    <div class="palette-keywords">
+                        <span class="keyword">Authoritative</span>
+                        <span class="keyword">Trustworthy</span>
+                        <span class="keyword">Executive</span>
+                    </div>
+                    <div class="view-btn">
+                        View Moodboard
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Palette 4 -->
+            <a href="palette-4-warm-tech.html" class="palette-card" data-palette="4">
+                <div class="palette-preview">
+                    <div class="color" style="background: #C75B39;"></div>
+                    <div class="color" style="background: #6B8CAE;"></div>
+                    <div class="color" style="background: #8B9A46;"></div>
+                    <div class="color" style="background: #D4A5A5;"></div>
+                    <span class="palette-badge">Warmest</span>
+                </div>
+                <div class="palette-info">
+                    <div class="palette-number">Palette 4</div>
+                    <div class="palette-name">Warm Tech</div>
+                    <p class="palette-description">Human-centered tech that doesn't feel cold or clinical. Terracotta is grounding, dusty blue balances with calm.</p>
+                    <div class="palette-colors">
+                        <div class="color-dot" style="background: #C75B39;" title="#C75B39"></div>
+                        <div class="color-dot" style="background: #6B8CAE;" title="#6B8CAE"></div>
+                        <div class="color-dot" style="background: #FDF8F5;" title="#FDF8F5"></div>
+                        <div class="color-dot" style="background: #8B9A46;" title="#8B9A46"></div>
+                        <div class="color-dot" style="background: #3D3229;" title="#3D3229"></div>
+                    </div>
+                    <div class="palette-keywords">
+                        <span class="keyword">Homey</span>
+                        <span class="keyword">Grounded</span>
+                        <span class="keyword">Nurturing</span>
+                    </div>
+                    <div class="view-btn">
+                        View Moodboard
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Palette 5 -->
+            <a href="palette-5-fresh-start.html" class="palette-card" data-palette="5">
+                <div class="palette-preview">
+                    <div class="color" style="background: #0EA5E9;"></div>
+                    <div class="color" style="background: #FDBA74;"></div>
+                    <div class="color" style="background: #22C55E;"></div>
+                    <div class="color" style="background: #A78BFA;"></div>
+                    <span class="palette-badge">Optimistic</span>
+                </div>
+                <div class="palette-info">
+                    <div class="palette-number">Palette 5</div>
+                    <div class="palette-name">Fresh Start</div>
+                    <p class="palette-description">Light, airy, and optimistic - signals relief from chaos. Bright blue is energizing yet calming; peach adds friendliness.</p>
+                    <div class="palette-colors">
+                        <div class="color-dot" style="background: #0EA5E9;" title="#0EA5E9"></div>
+                        <div class="color-dot" style="background: #FDBA74;" title="#FDBA74"></div>
+                        <div class="color-dot" style="background: #FEFEFE;" title="#FEFEFE"></div>
+                        <div class="color-dot" style="background: #22C55E;" title="#22C55E"></div>
+                        <div class="color-dot" style="background: #334155;" title="#334155"></div>
+                    </div>
+                    <div class="palette-keywords">
+                        <span class="keyword">Refreshing</span>
+                        <span class="keyword">Hopeful</span>
+                        <span class="keyword">Modern</span>
+                    </div>
+                    <div class="view-btn">
+                        View Moodboard
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <footer class="footer">
+            <p>HOO Brand Palettes - January 2026</p>
+        </footer>
+    </div>
+
+    <script>
+        // Check for saved theme preference or default to dark
+        const savedTheme = localStorage.getItem('hoo-palette-theme') || 'dark';
+        document.body.className = savedTheme;
+        updateThemeUI(savedTheme);
+
+        function toggleTheme() {
+            const body = document.body;
+            const newTheme = body.classList.contains('dark') ? 'light' : 'dark';
+
+            body.className = newTheme;
+            localStorage.setItem('hoo-palette-theme', newTheme);
+            updateThemeUI(newTheme);
+        }
+
+        function updateThemeUI(theme) {
+            const icon = document.getElementById('theme-icon');
+            const label = document.getElementById('theme-label');
+
+            if (theme === 'dark') {
+                icon.textContent = '🌙';
+                label.textContent = 'Dark Mode';
+            } else {
+                icon.textContent = '☀️';
+                label.textContent = 'Light Mode';
+            }
+        }
+    </script>
+</body>
+</html>

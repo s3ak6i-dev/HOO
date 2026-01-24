@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HOO Palette 3: Trusted Partner</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1A365D;
+            --primary-light: #BEE3F8;
+            --secondary: #D69E2E;
+            --secondary-light: #FEFCBF;
+            --background: #FFFFFF;
+            --surface: #EDF2F7;
+            --text: #1A202C;
+            --text-secondary: #2D3748;
+            --text-muted: #718096;
+            --accent: #38A169;
+            --muted: #CBD5E0;
+            --wind-down: #4A5568;
+            --white: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .header {
+            background: var(--primary);
+            padding: 24px 48px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--white);
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .nav {
+            display: flex;
+            gap: 32px;
+        }
+
+        .nav a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        .nav a:hover {
+            color: var(--secondary);
+        }
+
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, #2C5282 100%);
+            padding: 80px 48px;
+            text-align: center;
+            color: var(--white);
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .badge {
+            display: inline-block;
+            background: var(--secondary);
+            color: var(--primary);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 16px;
+            line-height: 1.1;
+        }
+
+        .hero h1 span {
+            color: var(--secondary);
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 32px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn-primary {
+            background: var(--secondary);
+            color: var(--primary);
+            padding: 14px 32px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary:hover {
+            background: #B7791F;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(214, 158, 46, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            padding: 14px 32px;
+            border: 2px solid rgba(255,255,255,0.5);
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-left: 12px;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--secondary);
+            color: var(--secondary);
+        }
+
+        .mascots {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin: 48px 0;
+        }
+
+        .mascot {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+            border: 3px solid rgba(255,255,255,0.2);
+        }
+
+        .mascot.ollie {
+            background: linear-gradient(135deg, #2C5282 0%, var(--primary) 100%);
+        }
+
+        .mascot.opal {
+            background: linear-gradient(135deg, var(--secondary) 0%, #B7791F 100%);
+        }
+
+        .mascot-label {
+            text-align: center;
+            margin-top: 12px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .mascot-label.ollie { color: var(--primary-light); }
+        .mascot-label.opal { color: var(--secondary); }
+
+        .section {
+            padding: 64px 48px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--primary);
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            font-size: 16px;
+        }
+
+        .color-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+        }
+
+        .color-card {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border: 1px solid var(--surface);
+        }
+
+        .color-swatch {
+            height: 100px;
+            display: flex;
+            align-items: flex-end;
+            padding: 12px;
+        }
+
+        .color-info {
+            padding: 16px;
+        }
+
+        .color-name {
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .color-hex {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .color-usage {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 8px;
+        }
+
+        .type-samples {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border: 1px solid var(--surface);
+        }
+
+        .type-row {
+            display: flex;
+            align-items: baseline;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--surface);
+        }
+
+        .type-row:last-child {
+            border-bottom: none;
+        }
+
+        .type-label {
+            width: 120px;
+            flex-shrink: 0;
+            font-size: 12px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .type-sample {
+            flex: 1;
+        }
+
+        .type-meta {
+            width: 200px;
+            text-align: right;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .display { font-size: 48px; font-weight: 700; line-height: 1.1; color: var(--primary); }
+        .h1 { font-size: 32px; font-weight: 700; line-height: 1.2; color: var(--primary); }
+        .h2 { font-size: 24px; font-weight: 600; line-height: 1.25; }
+        .h3 { font-size: 20px; font-weight: 500; line-height: 1.3; }
+        .body-text { font-size: 16px; font-weight: 400; line-height: 1.5; color: var(--text-secondary); }
+        .caption { font-size: 12px; font-weight: 400; color: var(--text-muted); }
+        .mono { font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--secondary); }
+
+        .ui-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 32px;
+        }
+
+        .ui-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border: 1px solid var(--surface);
+        }
+
+        .ui-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid var(--secondary);
+        }
+
+        .ui-card-title {
+            font-weight: 700;
+            font-size: 18px;
+            color: var(--primary);
+        }
+
+        .status-badge {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .status-dot.calm { background: var(--accent); }
+        .status-dot.elevated { background: var(--secondary); }
+
+        .task-list {
+            list-style: none;
+        }
+
+        .task-item {
+            display: flex;
+            align-items: center;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--surface);
+        }
+
+        .task-item:last-child {
+            border-bottom: none;
+        }
+
+        .task-checkbox {
+            width: 22px;
+            height: 22px;
+            border-radius: 4px;
+            border: 2px solid var(--primary);
+            margin-right: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .task-checkbox.done {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: var(--white);
+        }
+
+        .task-text {
+            flex: 1;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .task-text.done {
+            text-decoration: line-through;
+            color: var(--muted);
+        }
+
+        .task-assignee {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            font-size: 11px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+        }
+
+        .task-assignee.ollie { background: var(--primary); }
+        .task-assignee.opal { background: var(--secondary); }
+
+        .task-status {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 4px;
+            margin-left: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .task-status.done { background: #C6F6D5; color: #22543D; }
+        .task-status.pending { background: var(--surface); color: var(--text-muted); }
+        .task-status.assigned { background: var(--secondary-light); color: #744210; }
+
+        /* Report Card */
+        .report-card {
+            background: var(--primary);
+            color: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .report-header {
+            background: rgba(0,0,0,0.2);
+            padding: 20px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .report-title {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.8;
+        }
+
+        .report-date {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            opacity: 0.7;
+        }
+
+        .report-body {
+            padding: 24px;
+        }
+
+        .report-headline {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--secondary);
+            padding-bottom: 12px;
+        }
+
+        .report-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .report-stat {
+            text-align: center;
+            padding: 16px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+        }
+
+        .report-stat-value {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 32px;
+            font-weight: 600;
+            color: var(--secondary);
+        }
+
+        .report-stat-label {
+            font-size: 12px;
+            opacity: 0.8;
+            margin-top: 4px;
+        }
+
+        /* Premium Card */
+        .premium-card {
+            background: linear-gradient(135deg, var(--secondary) 0%, #B7791F 100%);
+            color: var(--primary);
+            border-radius: 16px;
+            padding: 32px;
+            text-align: center;
+        }
+
+        .premium-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        .premium-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .premium-message {
+            opacity: 0.9;
+            margin-bottom: 24px;
+        }
+
+        .premium-btn {
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        /* Wind Down */
+        .wind-down-card {
+            background: linear-gradient(135deg, #2D3748 0%, var(--wind-down) 100%);
+            color: var(--white);
+            border-radius: 16px;
+            padding: 32px;
+            text-align: center;
+        }
+
+        .wind-down-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        .wind-down-title {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .wind-down-message {
+            opacity: 0.9;
+            margin-bottom: 24px;
+        }
+
+        /* Notification Samples */
+        .notification {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 16px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            margin-bottom: 12px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .notification-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .notification-icon.task { background: var(--primary-light); }
+        .notification-icon.success { background: #C6F6D5; }
+        .notification-icon.premium { background: var(--secondary-light); }
+
+        .notification-content {
+            flex: 1;
+        }
+
+        .notification-title {
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 2px;
+            color: var(--primary);
+        }
+
+        .notification-text {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .notification-time {
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        .footer {
+            background: var(--primary);
+            color: var(--white);
+            padding: 48px;
+            margin-top: 64px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-logo {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .footer-logo span {
+            color: var(--secondary);
+        }
+
+        .footer-text {
+            opacity: 0.7;
+            font-size: 14px;
+        }
+
+        .moodboard-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .mood-tile {
+            aspect-ratio: 1;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: var(--white);
+            text-align: center;
+            padding: 20px;
+            font-weight: 500;
+        }
+
+        .mood-tile.large {
+            grid-column: span 2;
+            grid-row: span 2;
+            aspect-ratio: auto;
+        }
+
+        .mood-keywords {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 24px;
+        }
+
+        .keyword {
+            background: var(--surface);
+            color: var(--primary);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            border: 1px solid var(--muted);
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            position: fixed;
+            top: 24px;
+            right: 24px;
+            z-index: 1000;
+            background: var(--white);
+            border: 2px solid var(--surface);
+            border-radius: 50px;
+            padding: 8px 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text);
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .theme-toggle:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .theme-toggle-icon {
+            font-size: 18px;
+            transition: transform 0.3s ease;
+        }
+
+        /* Dark Mode Styles */
+        body.dark {
+            --background: #0D1B2A;
+            --surface: #1B2838;
+            --text: #F7FAFC;
+            --text-secondary: #CBD5E0;
+            --text-muted: #8C9BAA;
+            --white: #1B2838;
+        }
+
+        body.dark .header {
+            background: #0D1B2A;
+            border-color: #1B2838;
+        }
+
+        body.dark .hero {
+            background: linear-gradient(135deg, #0D1B2A 0%, #1B2838 100%);
+        }
+
+        body.dark .color-card {
+            background: #1B2838;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+
+        body.dark .type-samples {
+            background: #1B2838;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+
+        body.dark .type-row {
+            border-color: #2D3E50;
+        }
+
+        body.dark .ui-card {
+            background: #1B2838;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+
+        body.dark .notification {
+            background: #1B2838;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        body.dark .task-checkbox {
+            border-color: #2D3E50;
+        }
+
+        body.dark .task-status.pending {
+            background: #2D3E50;
+            color: #8C9BAA;
+        }
+
+        body.dark .keyword {
+            background: #2D3E50;
+            color: var(--secondary);
+            border-color: #3D4E60;
+        }
+
+        body.dark .btn-secondary {
+            border-color: #2D3E50;
+            color: var(--text);
+        }
+
+        body.dark .btn-secondary:hover {
+            border-color: var(--secondary);
+            color: var(--secondary);
+        }
+
+        body.dark .theme-toggle {
+            background: #1B2838;
+            border-color: #2D3E50;
+            color: #F7FAFC;
+        }
+
+        body.dark .footer {
+            background: #05101A;
+        }
+
+        /* Smooth transitions */
+        body, .header, .hero, .color-card, .type-samples, .ui-card, .notification, .keyword, .theme-toggle, .footer {
+            transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+        }
+    </style>
+</head>
+<body class="light">
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">HOO<span>.</span></div>
+            <nav class="nav">
+                <a href="#colors">Colors</a>
+                <a href="#typography">Typography</a>
+                <a href="#components">Components</a>
+                <a href="#moodboard">Moodboard</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <span class="badge">Palette 3 - Premium</span>
+            <h1>Trusted <span>Partner</span></h1>
+            <p>A premium, confidence-inspiring palette for the "COO of your home" positioning. Navy conveys competence, gold adds premium quality.</p>
+
+            <div class="mascots">
+                <div>
+                    <div class="mascot ollie">🐙</div>
+                    <div class="mascot-label ollie">Ollie</div>
+                </div>
+                <div>
+                    <div class="mascot opal">🐙</div>
+                    <div class="mascot-label opal">Opal</div>
+                </div>
+            </div>
+
+            <button class="btn-primary">Get Started</button>
+            <button class="btn-secondary">Learn More</button>
+        </div>
+    </section>
+
+    <section class="section" id="colors">
+        <h2 class="section-title">Color Palette</h2>
+        <p class="section-subtitle">Premium, executive color system</p>
+
+        <div class="color-grid">
+            <div class="color-card">
+                <div class="color-swatch" style="background: #1A365D;">
+                    <span style="color: white; font-size: 12px;">Aa</span>
+                </div>
+                <div class="color-info">
+                    <div class="color-name">Navy Blue</div>
+                    <div class="color-hex">#1A365D</div>
+                    <div class="color-usage">Primary - Headers, Ollie</div>
+                </div>
+            </div>
+            <div class="color-card">
+                <div class="color-swatch" style="background: #D69E2E;"></div>
+                <div class="color-info">
+                    <div class="color-name">Soft Gold</div>
+                    <div class="color-hex">#D69E2E</div>
+                    <div class="color-usage">Secondary - Premium, Opal</div>
+                </div>
+            </div>
+            <div class="color-card">
+                <div class="color-swatch" style="background: #FFFFFF; border: 1px solid #EDF2F7;"></div>
+                <div class="color-info">
+                    <div class="color-name">Pure White</div>
+                    <div class="color-hex">#FFFFFF</div>
+                    <div class="color-usage">Background</div>
+                </div>
+            </div>
+            <div class="color-card">
+                <div class="color-swatch" style="background: #EDF2F7;"></div>
+                <div class="color-info">
+                    <div class="color-name">Cool Gray</div>
+                    <div class="color-hex">#EDF2F7</div>
+                    <div class="color-usage">Surface - Cards</div>
+                </div>
+            </div>
+            <div class="color-card">
+                <div class="color-swatch" style="background: #1A202C;">
+                    <span style="color: white; font-size: 12px;">Aa</span>
+                </div>
+                <div class="color-info">
+                    <div class="color-name">Deep Gray</div>
+                    <div class="color-hex">#1A202C</div>
+                    <div class="color-usage">Text - Body</div>
+                </div>
+            </div>
+            <div class="color-card">
+                <div class="color-swatch" style="background: #38A169;"></div>
+                <div class="color-info">
+                    <div class="color-name">Forest Green</div>
+                    <div class="color-hex">#38A169</div>
+                    <div class="color-usage">Success - Completion</div>
+                </div>
+            </div>
+            <div class="color-card">
+                <div class="color-swatch" style="background: #CBD5E0;"></div>
+                <div class="color-info">
+                    <div class="color-name">Silver</div>
+                    <div class="color-hex">#CBD5E0</div>
+                    <div class="color-usage">Muted - Borders</div>
+                </div>
+            </div>
+            <div class="color-card">
+                <div class="color-swatch" style="background: #4A5568;"></div>
+                <div class="color-info">
+                    <div class="color-name">Twilight Blue</div>
+                    <div class="color-hex">#4A5568</div>
+                    <div class="color-usage">Wind-Down Mode</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="typography">
+        <h2 class="section-title">Typography</h2>
+        <p class="section-subtitle">Authoritative, premium type hierarchy</p>
+
+        <div class="type-samples">
+            <div class="type-row">
+                <div class="type-label">Display</div>
+                <div class="type-sample display">Give your home a COO</div>
+                <div class="type-meta">48px / Bold / Navy</div>
+            </div>
+            <div class="type-row">
+                <div class="type-label">Heading 1</div>
+                <div class="type-sample h1">Weekly Operations Report</div>
+                <div class="type-meta">32px / Bold / Navy</div>
+            </div>
+            <div class="type-row">
+                <div class="type-label">Heading 2</div>
+                <div class="type-sample h2">Executive Summary</div>
+                <div class="type-meta">24px / SemiBold</div>
+            </div>
+            <div class="type-row">
+                <div class="type-label">Heading 3</div>
+                <div class="type-sample h3">Performance Metrics</div>
+                <div class="type-meta">20px / Medium</div>
+            </div>
+            <div class="type-row">
+                <div class="type-label">Body</div>
+                <div class="type-sample body-text">HOO is the AI-powered home operations platform that transforms chaotic household management into a professionalized, equitable partnership.</div>
+                <div class="type-meta">16px / Regular</div>
+            </div>
+            <div class="type-row">
+                <div class="type-label">Mono</div>
+                <div class="type-sample mono">47 tasks completed | 12 hrs saved</div>
+                <div class="type-meta">JetBrains Mono / Gold</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="components">
+        <h2 class="section-title">UI Components</h2>
+        <p class="section-subtitle">Premium, executive-style components</p>
+
+        <div class="ui-grid">
+            <!-- Task List Card -->
+            <div class="ui-card">
+                <div class="ui-card-header">
+                    <div class="ui-card-title">Today's Operations</div>
+                    <div class="status-badge">
+                        <span class="status-dot calm"></span>
+                        On Track
+                    </div>
+                </div>
+                <ul class="task-list">
+                    <li class="task-item">
+                        <div class="task-checkbox done">✓</div>
+                        <span class="task-text done">Morning briefing</span>
+                        <span class="task-status done">Complete</span>
+                    </li>
+                    <li class="task-item">
+                        <div class="task-checkbox"></div>
+                        <span class="task-text">Client dinner prep</span>
+                        <div class="task-assignee opal">O</div>
+                        <span class="task-status assigned">Opal</span>
+                    </li>
+                    <li class="task-item">
+                        <div class="task-checkbox"></div>
+                        <span class="task-text">Review financials</span>
+                        <div class="task-assignee ollie">O</div>
+                        <span class="task-status assigned">Ollie</span>
+                    </li>
+                </ul>
+                <button class="btn-primary" style="width: 100%; margin-top: 16px; background: var(--primary); color: var(--white);">Start Power Hour</button>
+            </div>
+
+            <!-- Report Card -->
+            <div class="report-card">
+                <div class="report-header">
+                    <div class="report-title">Weekly Operations Report</div>
+                    <div class="report-date">Jan 15-21, 2026</div>
+                </div>
+                <div class="report-body">
+                    <div class="report-headline">Executive Summary</div>
+                    <div class="report-stats">
+                        <div class="report-stat">
+                            <div class="report-stat-value">47</div>
+                            <div class="report-stat-label">Tasks Completed</div>
+                        </div>
+                        <div class="report-stat">
+                            <div class="report-stat-value">12h</div>
+                            <div class="report-stat-label">Time Saved</div>
+                        </div>
+                        <div class="report-stat">
+                            <div class="report-stat-value">52%</div>
+                            <div class="report-stat-label">Ollie Load</div>
+                        </div>
+                        <div class="report-stat">
+                            <div class="report-stat-value">48%</div>
+                            <div class="report-stat-label">Opal Load</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Premium Card -->
+            <div class="premium-card">
+                <div class="premium-icon">👑</div>
+                <div class="premium-title">Premium Performance</div>
+                <div class="premium-message">Your household operations exceeded targets this week. Outstanding teamwork.</div>
+                <button class="premium-btn">View Full Report</button>
+            </div>
+
+            <!-- Wind Down -->
+            <div class="wind-down-card">
+                <div class="wind-down-icon">🌙</div>
+                <div class="wind-down-title">Operations Complete</div>
+                <div class="wind-down-message">All tasks handled. Notifications paused until 0700.</div>
+                <button class="btn-primary" style="background: rgba(255,255,255,0.2); color: white;">Acknowledge</button>
+            </div>
+        </div>
+
+        <!-- Notifications -->
+        <h3 style="margin-top: 48px; margin-bottom: 24px; font-size: 20px; color: var(--primary);">Notifications</h3>
+        <div style="max-width: 400px;">
+            <div class="notification">
+                <div class="notification-icon task">📋</div>
+                <div class="notification-content">
+                    <div class="notification-title">Priority Task</div>
+                    <div class="notification-text">Review quarterly household budget</div>
+                </div>
+                <div class="notification-time">10m ago</div>
+            </div>
+            <div class="notification">
+                <div class="notification-icon success">✓</div>
+                <div class="notification-content">
+                    <div class="notification-title">Milestone Achieved</div>
+                    <div class="notification-text">100 tasks completed this month</div>
+                </div>
+                <div class="notification-time">1h ago</div>
+            </div>
+            <div class="notification">
+                <div class="notification-icon premium">⭐</div>
+                <div class="notification-content">
+                    <div class="notification-title">Weekly Report Ready</div>
+                    <div class="notification-text">Your operations summary is available</div>
+                </div>
+                <div class="notification-time">3h ago</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="moodboard">
+        <h2 class="section-title">Moodboard</h2>
+        <p class="section-subtitle">Premium, authoritative visual direction</p>
+
+        <div class="moodboard-grid">
+            <div class="mood-tile large" style="background: linear-gradient(135deg, #1A365D 0%, #2C5282 100%);">
+                Executive home office<br>Dark wood, leather<br>Commanding yet inviting
+            </div>
+            <div class="mood-tile" style="background: #D69E2E;">
+                Gold accents
+            </div>
+            <div class="mood-tile" style="background: #38A169;">
+                Success metrics
+            </div>
+            <div class="mood-tile" style="background: #2D3748;">
+                Premium materials
+            </div>
+            <div class="mood-tile" style="background: linear-gradient(135deg, #D69E2E 0%, #1A365D 100%);">
+                Navy meets gold<br>Classic partnership
+            </div>
+            <div class="mood-tile" style="background: #4A5568;">
+                Twilight calm
+            </div>
+        </div>
+
+        <div class="mood-keywords">
+            <span class="keyword">Authoritative</span>
+            <span class="keyword">Trustworthy</span>
+            <span class="keyword">Premium</span>
+            <span class="keyword">Competent</span>
+            <span class="keyword">Established</span>
+            <span class="keyword">Reliable</span>
+            <span class="keyword">Executive</span>
+            <span class="keyword">Confident</span>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">HOO<span>.</span></div>
+            <div class="footer-text">Palette 3: Trusted Partner - Premium & Authoritative</div>
+        </div>
+    </footer>
+
+    <!-- Theme Toggle Button -->
+    <button class="theme-toggle" onclick="toggleTheme()">
+        <span class="theme-toggle-icon">🌙</span>
+        <span class="theme-toggle-text">Dark</span>
+    </button>
+
+    <script>
+        function toggleTheme() {
+            const body = document.body;
+            const icon = document.querySelector('.theme-toggle-icon');
+            const text = document.querySelector('.theme-toggle-text');
+
+            if (body.classList.contains('light')) {
+                body.classList.remove('light');
+                body.classList.add('dark');
+                icon.textContent = '☀️';
+                text.textContent = 'Light';
+                localStorage.setItem('hoo-palette-theme', 'dark');
+            } else {
+                body.classList.remove('dark');
+                body.classList.add('light');
+                icon.textContent = '🌙';
+                text.textContent = 'Dark';
+                localStorage.setItem('hoo-palette-theme', 'light');
+            }
+        }
+
+        // Load saved theme on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedTheme = localStorage.getItem('hoo-palette-theme') || 'light';
+            const body = document.body;
+            const icon = document.querySelector('.theme-toggle-icon');
+            const text = document.querySelector('.theme-toggle-text');
+
+            body.classList.remove('light', 'dark');
+            body.classList.add(savedTheme);
+
+            if (savedTheme === 'dark') {
+                icon.textContent = '☀️';
+                text.textContent = 'Light';
+            } else {
+                icon.textContent = '🌙';
+                text.textContent = 'Dark';
+            }
+        });
+    </script>
+</body>
+</html>

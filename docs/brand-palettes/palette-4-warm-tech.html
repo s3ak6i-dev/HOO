@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HOO Palette 4: Warm Tech</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #C75B39;
+            --primary-light: #F5D5C8;
+            --secondary: #6B8CAE;
+            --secondary-light: #D6E4EE;
+            --background: #FDF8F5;
+            --surface: #F5EEEB;
+            --text: #3D3229;
+            --text-secondary: #5D5147;
+            --text-muted: #8A7F76;
+            --accent: #8B9A46;
+            --muted: #B8AFA9;
+            --wind-down: #D4A5A5;
+            --white: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .header {
+            background: var(--white);
+            border-bottom: 1px solid var(--surface);
+            padding: 24px 48px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .nav {
+            display: flex;
+            gap: 32px;
+        }
+
+        .nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        .nav a:hover {
+            color: var(--primary);
+        }
+
+        .hero {
+            background: linear-gradient(135deg, var(--background) 0%, var(--surface) 100%);
+            padding: 80px 48px;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .badge {
+            display: inline-block;
+            background: var(--primary-light);
+            color: var(--primary);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 16px;
+            line-height: 1.1;
+        }
+
+        .hero h1 .terra {
+            color: var(--primary);
+        }
+
+        .hero h1 .blue {
+            color: var(--secondary);
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+            padding: 14px 32px;
+            border: none;
+            border-radius: 24px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary:hover {
+            background: #a84a2d;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(199, 91, 57, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text);
+            padding: 14px 32px;
+            border: 2px solid var(--muted);
+            border-radius: 24px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-left: 12px;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--secondary);
+            color: var(--secondary);
+        }
+
+        .mascots {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin: 48px 0;
+        }
+
+        .mascot {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+        }
+
+        .mascot.ollie {
+            background: linear-gradient(135deg, var(--secondary) 0%, #5a7a9a 100%);
+        }
+
+        .mascot.opal {
+            background: linear-gradient(135deg, var(--primary) 0%, #a84a2d 100%);
+        }
+
+        .mascot-label {
+            text-align: center;
+            margin-top: 12px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .mascot-label.ollie { color: var(--secondary); }
+        .mascot-label.opal { color: var(--primary); }
+
+        .section {
+            padding: 64px 48px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text);
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            font-size: 16px;
+        }
+
+        .color-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+        }
+
+        .color-card {
+            background: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .color-swatch {
+            height: 100px;
+            display: flex;
+            align-items: flex-end;
+            padding: 12px;
+        }
+
+        .color-info {
+            padding: 16px;
+        }
+
+        .color-name {
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .color-hex {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .color-usage {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 8px;
+        }
+
+        .type-samples {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .type-row {
+            display: flex;
+            align-items: baseline;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--surface);
+        }
+
+        .type-row:last-child {
+            border-bottom: none;
+        }
+
+        .type-label {
+            width: 120px;
+            flex-shrink: 0;
+            font-size: 12px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .type-sample {
+            flex: 1;
+        }
+
+        .type-meta {
+            width: 200px;
+            text-align: right;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .display { font-size: 48px; font-weight: 600; line-height: 1.1; }
+        .h1 { font-size: 32px; font-weight: 600; line-height: 1.2; }
+        .h2 { font-size: 24px; font-weight: 600; line-height: 1.25; color: var(--primary); }
+        .h3 { font-size: 20px; font-weight: 500; line-height: 1.3; }
+        .body-text { font-size: 16px; font-weight: 400; line-height: 1.5; color: var(--text-secondary); }
+        .caption { font-size: 12px; font-weight: 400; color: var(--text-muted); }
+        .mono { font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--secondary); }
+
+        .ui-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 32px;
+        }
+
+        .ui-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .ui-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .ui-card-title {
+            font-weight: 600;
+            font-size: 18px;
+        }
+
+        .status-badge {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .status-dot.calm { background: var(--accent); }
+        .status-dot.elevated { background: var(--primary); }
+
+        .task-list {
+            list-style: none;
+        }
+
+        .task-item {
+            display: flex;
+            align-items: center;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--surface);
+        }
+
+        .task-item:last-child {
+            border-bottom: none;
+        }
+
+        .task-checkbox {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            border: 2px solid var(--muted);
+            margin-right: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .task-checkbox.done {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: var(--white);
+        }
+
+        .task-text {
+            flex: 1;
+            font-size: 14px;
+        }
+
+        .task-text.done {
+            text-decoration: line-through;
+            color: var(--muted);
+        }
+
+        .task-assignee {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            font-size: 11px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+        }
+
+        .task-assignee.ollie { background: var(--secondary); }
+        .task-assignee.opal { background: var(--primary); }
+
+        .task-status {
+            font-size: 12px;
+            padding: 4px 10px;
+            border-radius: 12px;
+            margin-left: 8px;
+        }
+
+        .task-status.done { background: #E5ECC9; color: #5D6830; }
+        .task-status.pending { background: var(--surface); color: var(--text-muted); }
+        .task-status.assigned { background: var(--primary-light); color: var(--primary); }
+
+        /* Home Status Card */
+        .home-card {
+            background: linear-gradient(135deg, var(--secondary) 0%, #5a7a9a 100%);
+            color: var(--white);
+            border-radius: 20px;
+            padding: 28px;
+        }
+
+        .home-greeting {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 4px;
+        }
+
+        .home-title {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .home-status {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 12px;
+            margin-bottom: 16px;
+        }
+
+        .home-status-icon {
+            font-size: 32px;
+        }
+
+        .home-status-text {
+            flex: 1;
+        }
+
+        .home-status-label {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+
+        .home-status-value {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .home-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .home-btn {
+            flex: 1;
+            background: var(--white);
+            color: var(--secondary);
+            border: none;
+            padding: 12px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .home-btn.outline {
+            background: transparent;
+            border: 2px solid rgba(255,255,255,0.5);
+            color: var(--white);
+        }
+
+        /* Cozy Card */
+        .cozy-card {
+            background: var(--surface);
+            border-radius: 20px;
+            padding: 28px;
+            text-align: center;
+        }
+
+        .cozy-illustration {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 16px;
+            background: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+
+        .cozy-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text);
+        }
+
+        .cozy-message {
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        /* Wind Down */
+        .wind-down-card {
+            background: linear-gradient(135deg, var(--wind-down) 0%, #C08A8A 100%);
+            color: var(--text);
+            border-radius: 20px;
+            padding: 32px;
+            text-align: center;
+        }
+
+        .wind-down-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        .wind-down-title {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .wind-down-message {
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+        }
+
+        /* Notification Samples */
+        .notification {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 16px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+            margin-bottom: 12px;
+        }
+
+        .notification-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .notification-icon.task { background: var(--secondary-light); }
+        .notification-icon.success { background: #E5ECC9; }
+        .notification-icon.home { background: var(--primary-light); }
+
+        .notification-content {
+            flex: 1;
+        }
+
+        .notification-title {
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 2px;
+        }
+
+        .notification-text {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .notification-time {
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        .footer {
+            background: var(--text);
+            color: var(--white);
+            padding: 48px;
+            margin-top: 64px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-logo {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .footer-text {
+            opacity: 0.7;
+            font-size: 14px;
+        }
+
+        .moodboard-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .mood-tile {
+            aspect-ratio: 1;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: var(--white);
+            text-align: center;
+            padding: 20px;
+            font-weight: 500;
+        }
+
+        .mood-tile.large {
+            grid-column: span 2;
+            grid-row: span 2;
+            aspect-ratio: auto;
+        }
+
+        .mood-keywords {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 24px;
+        }
+
+        .keyword {
+            background: var(--surface);
+            color: var(--text-secondary);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            position: fixed;
+            top: 24px;
+            right: 24px;
+            z-index: 1000;
+            background: var(--white);
+            border: 2px solid var(--surface);
+            border-radius: 50px;
+            padding: 8px 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text);
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .theme-toggle:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .theme-toggle-icon {
+            font-size: 18px;
+            transition: transform 0.3s ease;
+        }
+
+        /* Dark Mode Styles */
+        body.dark {
+            --background: #2A1F1A;
+            --surface: #3D2E25;
+            --text: #FDF8F5;
+            --text-secondary: #D4C4BB;
+            --text-muted: #A89888;
+            --white: #3D2E25;
+        }
+
+        body.dark .header {
+            background: #2A1F1A;
+            border-color: #3D2E25;
+        }
+
+        body.dark .hero {
+            background: linear-gradient(135deg, #2A1F1A 0%, #3D2E25 100%);
+        }
+
+        body.dark .color-card {
+            background: #3D2E25;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+
+        body.dark .type-samples {
+            background: #3D2E25;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+
+        body.dark .type-row {
+            border-color: #5A483D;
+        }
+
+        body.dark .ui-card {
+            background: #3D2E25;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+
+        body.dark .notification {
+            background: #3D2E25;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        body.dark .task-checkbox {
+            border-color: #5A483D;
+        }
+
+        body.dark .task-status.pending {
+            background: #5A483D;
+            color: #A89888;
+        }
+
+        body.dark .keyword {
+            background: #5A483D;
+            color: #D4C4BB;
+        }
+
+        body.dark .btn-secondary {
+            border-color: #5A483D;
+            color: var(--text);
+        }
+
+        body.dark .btn-secondary:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        body.dark .theme-toggle {
+            background: #3D2E25;
+            border-color: #5A483D;
+            color: #FDF8F5;
+        }
+
+        body.dark .footer {
+            background: #1A1210;
+        }
+
+        /* Smooth transitions */
+        body, .header, .hero, .color-card, .type-samples, .ui-card, .notification, .keyword, .theme-toggle, .footer {
+            transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+        }
+    </style>
+</head>
+<body class="light">
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">HOO<span>.</span></div>
+            <nav class="nav">
+                <a href="#colors">Colors</a>
+                <a href="#typography">Typography</a>
+                <a href="#components">Components</a>
+                <a href="#moodboard">Moodboard</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <span class="badge">Palette 4 - Warmest</span>
+            <h1><span class="terra">Warm</span> <span class="blue">Tech</span></h1>
+            <p>Human-centered tech that doesn't feel cold or clinical. Terracotta is grounding, dusty blue balances with calm. Feels distinctly like home.</p>
+
+            <div class="mascots">
+                <div>
+                    <div class="mascot ollie">🐙</div>
+                    <div class="mascot-label ollie">Ollie</div>
+                </div>
+                <div>
+                    <div class="mascot opal">🐙</div>
+                    <div class="mascot-label opal">Opal</div>
+                </div>
+            </div>
+
+            <button class="btn-primary">Get Started</button>
+            <button class="btn-secondary">Learn More</button>
+        </div>
+    </section>
+
+    <section class="section" id="colors">
+        <h2 class="section-title">Color Palette</h2>
+        <p class="section-subtitle">Earthy, grounding colors that feel like home</p>
+
+        <div class="color-grid">
+            <div class="color-card">
+                <div class="color-swatch" style="background: #C75B39;"></div>
+                <div class="color-info">
+                    <div class="color-name">Terracotta</div>
+                    <div class="color-hex">#C75B39</div>
+                    <div class="color-usage">Primary - CTAs, Opal</div>
+                </div>
+            </div>
+            <div class="color-card">
+                <div class="color-swatch" style="background: #6B8CAE;"></div>
+                <div class="color-info">
+                    <div class="color-name">Dusty Blue</div>
+                    <div class="color-hex">#6B8CAE</div>
+                    <div class="color-usage">Secondary - Calm, Ollie</div>
+                </div>
+            </div>
+            <div class="color-card">
+                <div class="color-swatch" style="background: #FDF8F5; border: 1px solid #F5EEEB;"></div>
+                <div class="color-info">
+                    <div class="color-name">Warm White</div>
+                    <div class="color-hex">#FDF8F5</div>
+                    <div class="color-usage">Background</div>
+                </div>
+            </div>
+            <div class="color-card">
+                <div class="color-swatch" style="background: #F5EEEB;"></div>
+                <div class="color-info">
+                    <div class="color-name">Blush Gray</div>
+                    <div class="color-hex">#F5EEEB</div>
+                    <div class="color-usage">Surface - Cards</div>
+                </div>
+            </div>
+            <div class="color-card">
+                <div class="color-swatch" style="background: #3D3229;">
+                    <span style="color: white; font-size: 12px;">Aa</span>
+                </div>
+                <div class="color-info">
+                    <div class="color-name">Brown Black</div>
+                    <div class="color-hex">#3D3229</div>
+                    <div class="color-usage">Text - Headings</div>
+                </div>
+            </div>
+            <div class="color-card">
+                <div class="color-swatch" style="background: #8B9A46;"></div>
+                <div class="color-info">
+                    <div class="color-name">Olive</div>
+                    <div class="color-hex">#8B9A46</div>
+                    <div class="color-usage">Success - Growth</div>
+                </div>
+            </div>
+            <div class="color-card">
+                <div class="color-swatch" style="background: #B8AFA9;"></div>
+                <div class="color-info">
+                    <div class="color-name">Warm Gray</div>
+                    <div class="color-hex">#B8AFA9</div>
+                    <div class="color-usage">Muted - Borders</div>
+                </div>
+            </div>
+            <div class="color-card">
+                <div class="color-swatch" style="background: #D4A5A5;"></div>
+                <div class="color-info">
+                    <div class="color-name">Dusty Rose</div>
+                    <div class="color-hex">#D4A5A5</div>
+                    <div class="color-usage">Wind-Down Mode</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="typography">
+        <h2 class="section-title">Typography</h2>
+        <p class="section-subtitle">Warm and welcoming type system</p>
+
+        <div class="type-samples">
+            <div class="type-row">
+                <div class="type-label">Display</div>
+                <div class="type-sample display">Welcome home</div>
+                <div class="type-meta">48px / SemiBold</div>
+            </div>
+            <div class="type-row">
+                <div class="type-label">Heading 1</div>
+                <div class="type-sample h1">Your home is running smoothly</div>
+                <div class="type-meta">32px / SemiBold</div>
+            </div>
+            <div class="type-row">
+                <div class="type-label">Heading 2</div>
+                <div class="type-sample h2">Evening Routine</div>
+                <div class="type-meta">24px / SemiBold / Terra</div>
+            </div>
+            <div class="type-row">
+                <div class="type-label">Heading 3</div>
+                <div class="type-sample h3">Family Calendar</div>
+                <div class="type-meta">20px / Medium</div>
+            </div>
+            <div class="type-row">
+                <div class="type-label">Body</div>
+                <div class="type-sample body-text">HOO takes over the reminders so you can stop feeling like the nag. All reminders come from HOO, never partner-to-partner.</div>
+                <div class="type-meta">16px / Regular</div>
+            </div>
+            <div class="type-row">
+                <div class="type-label">Mono</div>
+                <div class="type-sample mono">Dinner prepped | Kids homework done</div>
+                <div class="type-meta">JetBrains Mono / Blue</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="components">
+        <h2 class="section-title">UI Components</h2>
+        <p class="section-subtitle">Cozy, home-inspired components</p>
+
+        <div class="ui-grid">
+            <!-- Task List Card -->
+            <div class="ui-card">
+                <div class="ui-card-header">
+                    <div class="ui-card-title">Evening Routine</div>
+                    <div class="status-badge">
+                        <span class="status-dot calm"></span>
+                        On track
+                    </div>
+                </div>
+                <ul class="task-list">
+                    <li class="task-item">
+                        <div class="task-checkbox done">✓</div>
+                        <span class="task-text done">Dinner prepped</span>
+                        <span class="task-status done">Done</span>
+                    </li>
+                    <li class="task-item">
+                        <div class="task-checkbox done">✓</div>
+                        <span class="task-text done">Kids homework</span>
+                        <span class="task-status done">Done</span>
+                    </li>
+                    <li class="task-item">
+                        <div class="task-checkbox"></div>
+                        <span class="task-text">Bedtime routine</span>
+                        <div class="task-assignee opal">O</div>
+                        <span class="task-status assigned">Next</span>
+                    </li>
+                </ul>
+                <button class="btn-primary" style="width: 100%; margin-top: 16px; border-radius: 12px;">Start Power Hour</button>
+            </div>
+
+            <!-- Home Status Card -->
+            <div class="home-card">
+                <div class="home-greeting">Good evening</div>
+                <div class="home-title">Your home is running smoothly</div>
+                <div class="home-status">
+                    <div class="home-status-icon">🏠</div>
+                    <div class="home-status-text">
+                        <div class="home-status-label">Home Status</div>
+                        <div class="home-status-value">Calm & Cozy</div>
+                    </div>
+                </div>
+                <div class="home-status">
+                    <div class="home-status-icon">🐙🐙</div>
+                    <div class="home-status-text">
+                        <div class="home-status-label">Partner Energy</div>
+                        <div class="home-status-value">Both rested</div>
+                    </div>
+                </div>
+                <div class="home-actions">
+                    <button class="home-btn">View Details</button>
+                    <button class="home-btn outline">Wind Down</button>
+                </div>
+            </div>
+
+            <!-- Cozy Card -->
+            <div class="cozy-card">
+                <div class="cozy-illustration">☕</div>
+                <div class="cozy-title">Morning Briefing</div>
+                <div class="cozy-message">Start your day with a cup of coffee and a quick overview of what's ahead.</div>
+                <button class="btn-primary" style="background: var(--secondary); border-radius: 12px;">View Briefing</button>
+            </div>
+
+            <!-- Wind Down -->
+            <div class="wind-down-card">
+                <div class="wind-down-icon">🌸</div>
+                <div class="wind-down-title">Wind Down Time</div>
+                <div class="wind-down-message">All done for today. Notifications paused. Enjoy your evening together.</div>
+                <button class="btn-primary" style="background: var(--white); color: var(--text); border-radius: 12px;">Sweet Dreams</button>
+            </div>
+        </div>
+
+        <!-- Notifications -->
+        <h3 style="margin-top: 48px; margin-bottom: 24px; font-size: 20px;">Notifications</h3>
+        <div style="max-width: 400px;">
+            <div class="notification">
+                <div class="notification-icon home">🏠</div>
+                <div class="notification-content">
+                    <div class="notification-title">Welcome home</div>
+                    <div class="notification-text">Dinner is prepped. Emma had a great day at school.</div>
+                </div>
+                <div class="notification-time">Just now</div>
+            </div>
+            <div class="notification">
+                <div class="notification-icon success">🌱</div>
+                <div class="notification-content">
+                    <div class="notification-title">Week complete</div>
+                    <div class="notification-text">All routines handled. Great teamwork this week!</div>
+                </div>
+                <div class="notification-time">1h ago</div>
+            </div>
+            <div class="notification">
+                <div class="notification-icon task">☕</div>
+                <div class="notification-content">
+                    <div class="notification-title">Morning reminder</div>
+                    <div class="notification-text">Pack lunches before 8am</div>
+                </div>
+                <div class="notification-time">6h ago</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="moodboard">
+        <h2 class="section-title">Moodboard</h2>
+        <p class="section-subtitle">Cozy, earthy visual direction</p>
+
+        <div class="moodboard-grid">
+            <div class="mood-tile large" style="background: linear-gradient(135deg, #C75B39 0%, #a84a2d 100%);">
+                Scandinavian home<br>Terracotta pottery<br>Lived-in warmth
+            </div>
+            <div class="mood-tile" style="background: #6B8CAE;">
+                Blue textiles
+            </div>
+            <div class="mood-tile" style="background: #8B9A46;">
+                Herbs & plants
+            </div>
+            <div class="mood-tile" style="background: #5D5147;">
+                Weathered wood
+            </div>
+            <div class="mood-tile" style="background: linear-gradient(135deg, #6B8CAE 0%, #C75B39 100%);">
+                Earth meets sky<br>Complete together
+            </div>
+            <div class="mood-tile" style="background: #D4A5A5;">
+                Evening blush
+            </div>
+        </div>
+
+        <div class="mood-keywords">
+            <span class="keyword">Homey</span>
+            <span class="keyword">Grounded</span>
+            <span class="keyword">Artisanal</span>
+            <span class="keyword">Nurturing</span>
+            <span class="keyword">Natural</span>
+            <span class="keyword">Authentic</span>
+            <span class="keyword">Cozy</span>
+            <span class="keyword">Welcoming</span>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">HOO</div>
+            <div class="footer-text">Palette 4: Warm Tech - Human-centered & Cozy</div>
+        </div>
+    </footer>
+
+    <!-- Theme Toggle Button -->
+    <button class="theme-toggle" onclick="toggleTheme()">
+        <span class="theme-toggle-icon">🌙</span>
+        <span class="theme-toggle-text">Dark</span>
+    </button>
+
+    <script>
+        function toggleTheme() {
+            const body = document.body;
+            const icon = document.querySelector('.theme-toggle-icon');
+            const text = document.querySelector('.theme-toggle-text');
+
+            if (body.classList.contains('light')) {
+                body.classList.remove('light');
+                body.classList.add('dark');
+                icon.textContent = '☀️';
+                text.textContent = 'Light';
+                localStorage.setItem('hoo-palette-theme', 'dark');
+            } else {
+                body.classList.remove('dark');
+                body.classList.add('light');
+                icon.textContent = '🌙';
+                text.textContent = 'Dark';
+                localStorage.setItem('hoo-palette-theme', 'light');
+            }
+        }
+
+        // Load saved theme on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedTheme = localStorage.getItem('hoo-palette-theme') || 'light';
+            const body = document.body;
+            const icon = document.querySelector('.theme-toggle-icon');
+            const text = document.querySelector('.theme-toggle-text');
+
+            body.classList.remove('light', 'dark');
+            body.classList.add(savedTheme);
+
+            if (savedTheme === 'dark') {
+                icon.textContent = '☀️';
+                text.textContent = 'Light';
+            } else {
+                icon.textContent = '🌙';
+                text.textContent = 'Dark';
+            }
+        });
+    </script>
+</body>
+</html>
