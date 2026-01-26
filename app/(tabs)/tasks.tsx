@@ -234,6 +234,16 @@ export default function TasksScreen() {
         />
       )}
 
+      {/* Voice FAB */}
+      <TouchableOpacity
+        style={styles.voiceFab}
+        onPress={() => router.push('/task/voice' as any)}
+        activeOpacity={0.8}
+      >
+        <FontAwesome name="microphone" size={24} color="#FFFFFF" />
+      </TouchableOpacity>
+
+      {/* Add Task FAB */}
       <TouchableOpacity
         style={styles.fab}
         onPress={() => router.push('/task/new')}
@@ -395,6 +405,22 @@ const styles = StyleSheet.create({
   },
   textMutedDark: {
     color: '#A0AEC0',
+  },
+  voiceFab: {
+    position: 'absolute',
+    right: 20,
+    bottom: 88,
+    width: 48,
+    height: 48,
+    borderRadius: 24,
+    backgroundColor: '#6B46C1',
+    alignItems: 'center',
+    justifyContent: 'center',
+    shadowColor: '#6B46C1',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.3,
+    shadowRadius: 8,
+    elevation: 5,
   },
   fab: {
     position: 'absolute',
