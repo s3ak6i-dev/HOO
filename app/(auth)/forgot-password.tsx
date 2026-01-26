@@ -112,7 +112,7 @@ const styles = StyleSheet.create({
   logo: {
     fontSize: 48,
     fontWeight: 'bold',
-    color: '#6B46C1',
+    color: '#F97316',
   },
   tagline: {
     fontSize: 16,
@@ -144,7 +144,7 @@ const styles = StyleSheet.create({
     color: '#1A202C',
   },
   button: {
-    backgroundColor: '#6B46C1',
+    backgroundColor: '#F97316',
     borderRadius: 12,
     paddingVertical: 16,
     alignItems: 'center',
@@ -168,7 +168,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
   },
   linkText: {
-    color: '#6B46C1',
+    color: '#F97316',
     fontSize: 14,
     fontWeight: '600',
   },

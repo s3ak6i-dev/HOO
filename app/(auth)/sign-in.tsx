@@ -13,23 +13,39 @@ import {
 import { Link } from 'expo-router';
 import { useAuthStore } from '@/lib/stores/auth';
 
+// Cross-platform alert
+const showAlert = (title: string, message: string) => {
+  if (Platform.OS === 'web') {
+    window.alert(`${title}\n\n${message}`);
+  } else {
+    Alert.alert(title, message);
+  }
+};
+
 export default function SignInScreen() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [errorMsg, setErrorMsg] = useState('');
 
   const signIn = useAuthStore((state) => state.signIn);
   const isLoading = useAuthStore((state) => state.isLoading);
 
   const handleSignIn = async () => {
+    setErrorMsg('');
+
     if (!email || !password) {
-      Alert.alert('Error', 'Please fill in all fields');
+      setErrorMsg('Please fill in all fields');
+      showAlert('Error', 'Please fill in all fields');
       return;
     }
 
+    console.log('Attempting sign in with:', email);
     const { error } = await signIn(email, password);
+    console.log('Sign in result:', error ? error.message : 'success');
 
     if (error) {
-      Alert.alert('Sign In Failed', error.message);
+      setErrorMsg(error.message);
+      showAlert('Sign In Failed', error.message);
     }
   };
 
@@ -46,6 +62,10 @@ export default function SignInScreen() {
 
         <View style={styles.form}>
           <Text style={styles.title}>Welcome back</Text>
+
+          {errorMsg ? (
+            <Text style={styles.errorText}>{errorMsg}</Text>
+          ) : null}
 
           <TextInput
             style={styles.input}
@@ -117,7 +137,7 @@ const styles = StyleSheet.create({
   logo: {
     fontSize: 48,
     fontWeight: 'bold',
-    color: '#6B46C1',
+    color: '#F97316',
   },
   tagline: {
     fontSize: 16,
@@ -133,6 +153,13 @@ const styles = StyleSheet.create({
     color: '#1A202C',
     marginBottom: 8,
   },
+  errorText: {
+    color: '#E53E3E',
+    fontSize: 14,
+    backgroundColor: '#FED7D7',
+    padding: 12,
+    borderRadius: 8,
+  },
   input: {
     backgroundColor: '#FFFFFF',
     borderWidth: 1,
@@ -147,11 +174,11 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-end',
   },
   forgotText: {
-    color: '#6B46C1',
+    color: '#F97316',
     fontSize: 14,
   },
   button: {
-    backgroundColor: '#6B46C1',
+    backgroundColor: '#F97316',
     borderRadius: 12,
     paddingVertical: 16,
     alignItems: 'center',
@@ -175,7 +202,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
   },
   linkText: {
-    color: '#6B46C1',
+    color: '#F97316',
     fontSize: 14,
     fontWeight: '600',
   },

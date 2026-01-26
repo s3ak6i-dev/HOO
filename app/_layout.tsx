@@ -4,10 +4,11 @@ import { useFonts } from 'expo-font';
 import { Stack, useRouter, useSegments } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect } from 'react';
+import { useColorScheme } from 'react-native';
 import 'react-native-reanimated';
 
-import { useColorScheme } from '@/components/useColorScheme';
 import { useAuthStore } from '@/lib/stores/auth';
+import { brand } from '@/constants/Colors';
 
 export {
   ErrorBoundary,
@@ -75,17 +76,17 @@ function RootLayoutNav() {
     }
   }, [session, segments, isInitialized]);
 
-  // Custom theme with HOO brand colors
+  // Custom theme with HOO Orange brand colors
   const HooLightTheme = {
     ...DefaultTheme,
     colors: {
       ...DefaultTheme.colors,
-      primary: '#6B46C1', // Deep Purple
-      background: '#FFFAF0', // Cream
+      primary: brand.primary,      // Orange
+      background: brand.cream,     // Cream
       card: '#FFFFFF',
       text: '#1A202C',
       border: '#E2E8F0',
-      notification: '#F56565', // Warm Coral
+      notification: brand.coral,   // Warm Coral
     },
   };
 
@@ -93,12 +94,12 @@ function RootLayoutNav() {
     ...DarkTheme,
     colors: {
       ...DarkTheme.colors,
-      primary: '#9F7AEA', // Lavender
+      primary: brand.primaryLight, // Lighter Orange
       background: '#1A202C',
       card: '#2D3748',
       text: '#F7FAFC',
       border: '#4A5568',
-      notification: '#F56565', // Warm Coral
+      notification: brand.coral,   // Warm Coral
     },
   };
 

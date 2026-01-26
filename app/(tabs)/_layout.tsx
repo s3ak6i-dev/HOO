@@ -1,8 +1,8 @@
 import React from 'react';
 import FontAwesome from '@expo/vector-icons/FontAwesome';
 import { Tabs } from 'expo-router';
-
-import { useColorScheme } from '@/components/useColorScheme';
+import { useColorScheme } from 'react-native';
+import Colors from '@/constants/Colors';
 
 function TabBarIcon(props: {
   name: React.ComponentProps<typeof FontAwesome>['name'];
@@ -12,21 +12,22 @@ function TabBarIcon(props: {
 }
 
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
+  const colorScheme = useColorScheme() ?? 'light';
+  const colors = Colors[colorScheme];
 
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: '#6B46C1',
-        tabBarInactiveTintColor: colorScheme === 'dark' ? '#A0AEC0' : '#718096',
+        tabBarActiveTintColor: colors.primary,
+        tabBarInactiveTintColor: colors.tabIconDefault,
         tabBarStyle: {
-          backgroundColor: colorScheme === 'dark' ? '#1A202C' : '#FFFFFF',
-          borderTopColor: colorScheme === 'dark' ? '#2D3748' : '#E2E8F0',
+          backgroundColor: colors.card,
+          borderTopColor: colors.border,
         },
         headerStyle: {
-          backgroundColor: colorScheme === 'dark' ? '#1A202C' : '#FFFFFF',
+          backgroundColor: colors.card,
         },
-        headerTintColor: colorScheme === 'dark' ? '#F7FAFC' : '#1A202C',
+        headerTintColor: colors.text,
       }}>
       <Tabs.Screen
         name="index"

@@ -3,7 +3,7 @@ import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useAuthStore } from '@/lib/stores/auth';
 import { useHouseholdStore } from '@/lib/stores/household';
-import { useColorScheme } from '@/components/useColorScheme';
+import { useColorScheme } from 'react-native';
 
 export default function HomeScreen() {
   const colorScheme = useColorScheme();
@@ -133,7 +133,7 @@ const styles = StyleSheet.create({
     marginTop: 8,
   },
   setupHouseholdText: {
-    color: '#6B46C1',
+    color: '#F97316',
     fontSize: 14,
     fontWeight: '600',
   },
@@ -174,7 +174,7 @@ const styles = StyleSheet.create({
   },
   balanceFill: {
     height: '100%',
-    backgroundColor: '#6B46C1',
+    backgroundColor: '#F97316',
     borderRadius: 4,
   },
   balanceText: {
@@ -206,7 +206,7 @@ const styles = StyleSheet.create({
     lineHeight: 20,
   },
   createButton: {
-    backgroundColor: '#6B46C1',
+    backgroundColor: '#F97316',
     paddingHorizontal: 24,
     paddingVertical: 12,
     borderRadius: 12,

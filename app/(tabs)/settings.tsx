@@ -2,7 +2,7 @@ import { View, Text, StyleSheet, TouchableOpacity, Alert, ScrollView } from 'rea
 import { useRouter } from 'expo-router';
 import { useAuthStore } from '@/lib/stores/auth';
 import { useHouseholdStore } from '@/lib/stores/household';
-import { useColorScheme } from '@/components/useColorScheme';
+import { useColorScheme } from 'react-native';
 
 export default function SettingsScreen() {
   const colorScheme = useColorScheme();

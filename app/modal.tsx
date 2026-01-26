@@ -13,7 +13,7 @@ import {
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useHouseholdStore } from '@/lib/stores/household';
-import { useColorScheme } from '@/components/useColorScheme';
+import { useColorScheme } from 'react-native';
 
 export default function CreateHouseholdModal() {
   const [householdName, setHouseholdName] = useState('');
@@ -145,7 +145,7 @@ const styles = StyleSheet.create({
     color: '#F7FAFC',
   },
   button: {
-    backgroundColor: '#6B46C1',
+    backgroundColor: '#F97316',
     borderRadius: 12,
     paddingVertical: 16,
     width: '100%',
