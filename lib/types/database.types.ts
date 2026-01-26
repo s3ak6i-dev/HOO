@@ -14,6 +14,9 @@ export type TaskPriority = 'low' | 'medium' | 'high' | 'urgent';
 export type TaskCategory = 'logistics' | 'sustenance' | 'facilities' | 'finance' | 'other';
 export type TaskStatus = 'pending' | 'completed';
 
+// Invitation enums
+export type InvitationStatus = 'pending' | 'accepted' | 'expired' | 'cancelled';
+
 export interface Database {
   public: {
     Tables: {
@@ -21,6 +24,7 @@ export interface Database {
         Row: {
           id: string;
           household_id: string | null;
+          partner_id: string | null;
           full_name: string | null;
           avatar_url: string | null;
           created_at: string;
@@ -29,6 +33,7 @@ export interface Database {
         Insert: {
           id: string;
           household_id?: string | null;
+          partner_id?: string | null;
           full_name?: string | null;
           avatar_url?: string | null;
           created_at?: string;
@@ -37,6 +42,7 @@ export interface Database {
         Update: {
           id?: string;
           household_id?: string | null;
+          partner_id?: string | null;
           full_name?: string | null;
           avatar_url?: string | null;
           created_at?: string;
@@ -113,9 +119,62 @@ export interface Database {
           updated_at?: string;
         };
       };
+      household_invitations: {
+        Row: {
+          id: string;
+          household_id: string;
+          invited_by: string;
+          invite_code: string;
+          invited_email: string | null;
+          invited_phone: string | null;
+          status: InvitationStatus;
+          accepted_by: string | null;
+          accepted_at: string | null;
+          expires_at: string;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          household_id: string;
+          invited_by: string;
+          invite_code: string;
+          invited_email?: string | null;
+          invited_phone?: string | null;
+          status?: InvitationStatus;
+          accepted_by?: string | null;
+          accepted_at?: string | null;
+          expires_at?: string;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          household_id?: string;
+          invited_by?: string;
+          invite_code?: string;
+          invited_email?: string | null;
+          invited_phone?: string | null;
+          status?: InvitationStatus;
+          accepted_by?: string | null;
+          accepted_at?: string | null;
+          expires_at?: string;
+          created_at?: string;
+          updated_at?: string;
+        };
+      };
     };
     Views: {};
-    Functions: {};
+    Functions: {
+      accept_invitation: {
+        Args: { p_invite_code: string };
+        Returns: { success: boolean; error?: string; household_id?: string };
+      };
+      generate_invite_code: {
+        Args: Record<string, never>;
+        Returns: string;
+      };
+    };
     Enums: {};
   };
 }
@@ -134,11 +193,14 @@ export type UpdateTables<T extends keyof Database['public']['Tables']> =
 export type Profile = Tables<'profiles'>;
 export type Household = Tables<'households'>;
 export type Task = Tables<'tasks'>;
+export type HouseholdInvitation = Tables<'household_invitations'>;
 
 export type ProfileInsert = InsertTables<'profiles'>;
 export type HouseholdInsert = InsertTables<'households'>;
 export type TaskInsert = InsertTables<'tasks'>;
+export type HouseholdInvitationInsert = InsertTables<'household_invitations'>;
 
 export type ProfileUpdate = UpdateTables<'profiles'>;
 export type HouseholdUpdate = UpdateTables<'households'>;
 export type TaskUpdate = UpdateTables<'tasks'>;
+export type HouseholdInvitationUpdate = UpdateTables<'household_invitations'>;

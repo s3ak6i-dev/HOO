@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import { supabase } from '../supabase';
 import { Task, TaskInsert, TaskUpdate, TaskStatus } from '../types/database.types';
 import { useAuthStore } from './auth';
+import { RealtimeChannel } from '@supabase/supabase-js';
 
 type TaskFilter = {
   status: TaskStatus | 'all';
@@ -12,6 +13,7 @@ interface TaskState {
   tasks: Task[];
   isLoading: boolean;
   filter: TaskFilter;
+  realtimeChannel: RealtimeChannel | null;
 
   // Actions
   fetchTasks: () => Promise<void>;
@@ -22,6 +24,8 @@ interface TaskState {
   uncompleteTask: (id: string) => Promise<{ error: Error | null }>;
   setFilter: (filter: Partial<TaskFilter>) => void;
   getFilteredTasks: () => Task[];
+  subscribeToRealtime: () => void;
+  unsubscribeFromRealtime: () => void;
 }
 
 export const useTaskStore = create<TaskState>((set, get) => ({
@@ -31,6 +35,7 @@ export const useTaskStore = create<TaskState>((set, get) => ({
     status: 'all',
     assignee: 'all',
   },
+  realtimeChannel: null,
 
   fetchTasks: async () => {
     const profile = useAuthStore.getState().profile;
@@ -171,5 +176,86 @@ export const useTaskStore = create<TaskState>((set, get) => ({
 
       return true;
     });
+  },
+
+  subscribeToRealtime: () => {
+    const profile = useAuthStore.getState().profile;
+    if (!profile?.household_id) return;
+
+    // Unsubscribe from existing channel if any
+    get().unsubscribeFromRealtime();
+
+    console.log('Subscribing to realtime tasks for household:', profile.household_id);
+
+    const channel = supabase
+      .channel(`tasks:${profile.household_id}`)
+      .on(
+        'postgres_changes',
+        {
+          event: 'INSERT',
+          schema: 'public',
+          table: 'tasks',
+          filter: `household_id=eq.${profile.household_id}`,
+        },
+        (payload) => {
+          console.log('Realtime INSERT:', payload);
+          const newTask = payload.new as Task;
+          // Only add if not already in state (avoid duplicates from own inserts)
+          set((state) => {
+            if (state.tasks.some((t) => t.id === newTask.id)) {
+              return state;
+            }
+            return { tasks: [newTask, ...state.tasks] };
+          });
+        }
+      )
+      .on(
+        'postgres_changes',
+        {
+          event: 'UPDATE',
+          schema: 'public',
+          table: 'tasks',
+          filter: `household_id=eq.${profile.household_id}`,
+        },
+        (payload) => {
+          console.log('Realtime UPDATE:', payload);
+          const updatedTask = payload.new as Task;
+          set((state) => ({
+            tasks: state.tasks.map((task) =>
+              task.id === updatedTask.id ? updatedTask : task
+            ),
+          }));
+        }
+      )
+      .on(
+        'postgres_changes',
+        {
+          event: 'DELETE',
+          schema: 'public',
+          table: 'tasks',
+          filter: `household_id=eq.${profile.household_id}`,
+        },
+        (payload) => {
+          console.log('Realtime DELETE:', payload);
+          const deletedTask = payload.old as { id: string };
+          set((state) => ({
+            tasks: state.tasks.filter((task) => task.id !== deletedTask.id),
+          }));
+        }
+      )
+      .subscribe((status) => {
+        console.log('Realtime subscription status:', status);
+      });
+
+    set({ realtimeChannel: channel });
+  },
+
+  unsubscribeFromRealtime: () => {
+    const { realtimeChannel } = get();
+    if (realtimeChannel) {
+      console.log('Unsubscribing from realtime tasks');
+      supabase.removeChannel(realtimeChannel);
+      set({ realtimeChannel: null });
+    }
   },
 }));

@@ -2,7 +2,10 @@ import { View, Text, StyleSheet, TouchableOpacity, Alert, ScrollView } from 'rea
 import { useRouter } from 'expo-router';
 import { useAuthStore } from '@/lib/stores/auth';
 import { useHouseholdStore } from '@/lib/stores/household';
+import { usePartnerStore } from '@/lib/stores/partner';
 import { useColorScheme } from 'react-native';
+import { useEffect } from 'react';
+import { PartnerCard } from '@/components/PartnerCard';
 
 export default function SettingsScreen() {
   const colorScheme = useColorScheme();
@@ -14,6 +17,13 @@ export default function SettingsScreen() {
   const signOut = useAuthStore((state) => state.signOut);
 
   const household = useHouseholdStore((state) => state.household);
+  const { partner, fetchPartner } = usePartnerStore();
+
+  useEffect(() => {
+    if (profile?.partner_id) {
+      fetchPartner();
+    }
+  }, [profile?.partner_id]);
 
   const handleSignOut = () => {
     Alert.alert(
@@ -74,15 +84,6 @@ export default function SettingsScreen() {
                   {household.name}
                 </Text>
               </TouchableOpacity>
-              <View style={[styles.divider, isDark && styles.dividerDark]} />
-              <TouchableOpacity style={styles.row}>
-                <Text style={[styles.rowLabel, isDark && styles.textDark]}>
-                  Invite Partner
-                </Text>
-                <Text style={[styles.rowValue, isDark && styles.textMutedDark]}>
-                  →
-                </Text>
-              </TouchableOpacity>
             </>
           ) : (
             <TouchableOpacity
@@ -99,6 +100,22 @@ export default function SettingsScreen() {
           )}
         </View>
       </View>
+
+      {/* Partner Section */}
+      {household && (
+        <View style={styles.section}>
+          <Text style={[styles.sectionTitle, isDark && styles.textMutedDark]}>
+            PARTNER
+          </Text>
+          <PartnerCard
+            partner={partner}
+            onInvitePress={() => router.push('/partner/invite')}
+            onPartnerPress={() => {
+              // TODO: Navigate to partner profile
+            }}
+          />
+        </View>
+      )}
 
       <View style={styles.section}>
         <Text style={[styles.sectionTitle, isDark && styles.textMutedDark]}>
