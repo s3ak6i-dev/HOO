@@ -77,11 +77,11 @@ export function createRRuleString(input: RecurrenceInput): string {
 
   // Return the RRULE string without DTSTART (we store dtstart separately)
   const ruleStr = rule.toString();
-  // Remove DTSTART from the string as we store it in the pattern object
+  // Remove DTSTART and RRULE: prefix from the string as we store it in the pattern object
   // Also clean up any extra whitespace
   return ruleStr
     .replace(/DTSTART:[^\n;]+;?/g, '')
-    .replace(/^RRULE:/, '')
+    .replace(/RRULE:/g, '') // Remove all RRULE: prefixes
     .trim()
     .replace(/\s+/g, '');
 }
