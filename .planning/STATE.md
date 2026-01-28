@@ -13,9 +13,9 @@ See: `.planning/PROJECT.md` (updated January 2025)
 
 **Milestone:** v2.0 Post-MVP
 **Phase:** 8 of 8
-**Plan:** 3 of 5
-**Status:** In progress
-**Last activity:** 2026-01-28 - Completed 08-03-PLAN.md
+**Plan:** 5 of 5
+**Status:** Phase complete
+**Last activity:** 2026-01-28 - Completed 08-05-PLAN.md
 
 ```
 [✓] PROJECT.md created
@@ -27,10 +27,11 @@ See: `.planning/PROJECT.md` (updated January 2025)
 [✓] Phase 8 Plan 01 completed (Database Schema)
 [✓] Phase 8 Plan 02 completed (Recurrence Engine)
 [✓] Phase 8 Plan 03 completed (Recurring UI Components)
-[ ] Phase 8 Plans 04-05
+[✓] Phase 8 Plan 04 completed (Automatic Generation)
+[✓] Phase 8 Plan 05 completed (Instance Management & Edit Modes)
 ```
 
-**Progress:** Phase 8: [███░░] 60% (3/5 plans complete)
+**Progress:** Phase 8: [█████] 100% (5/5 plans complete)
 
 ---
 
@@ -67,6 +68,22 @@ See: `.planning/PROJECT.md` (updated January 2025)
    - Purple brand color (#6B46C1) used for recurring UI elements
    - Dark mode support throughout
    - Commits: 1a331aa, 6092fac, 8d9d5e8
+
+5. **Plan 08-04 Completed** (January 28, 2026)
+   - Created Supabase Edge Function for automatic instance generation
+   - Configured pg_cron for hourly background job execution
+   - Client-side instance generation in recurring store as fallback
+   - Automatic cleanup of old completed instances
+   - Handles exceptions and timezone transitions
+   - Commit: 25bd768
+
+6. **Plan 08-05 Completed** (January 28, 2026)
+   - Created RecurringEditModal for edit mode selection (this/future/all)
+   - Built TaskItem component with recurring indicator and skip button
+   - Integrated edit mode selection into task edit screen
+   - Task list filtering to hide recurring templates
+   - Skip functionality with confirmation dialogs
+   - Commits: c1958e5, e11db7b, 6a62d72
 
 ### January 2025 - Project Initialization
 
@@ -116,8 +133,11 @@ See: `.planning/PROJECT.md` (updated January 2025)
 | Client-side instance generation | Supplement to server cron, ensures availability | Jan 2026 |
 | Modal-based recurrence picker | Focused interaction for complex configuration | Jan 2026 |
 | Auto-set due date on recurrence | Reduces friction, recurrence requires start date | Jan 2026 |
-| Read-only recurring info in edit | Edit modes (this/future/all) deferred to Plan 08-05 | Jan 2026 |
 | Purple brand for recurring UI | Distinguishes recurring from one-time tasks | Jan 2026 |
+| Modal-based edit mode selection | Focused interaction for this/future/all choice | Jan 2026 |
+| Skip button in task list | Quick access to skip recurring instances | Jan 2026 |
+| Filter templates from task list | Templates are patterns, not actionable tasks | Jan 2026 |
+| Confirmation for skip action | Prevents accidental skips with clear explanation | Jan 2026 |
 
 ---
 
@@ -148,9 +168,9 @@ None currently.
 ## Session Continuity
 
 **Last session:** January 28, 2026
-**Stopped at:** Completed 08-03-PLAN.md (Recurring UI Components)
+**Stopped at:** Completed 08-05-PLAN.md (Instance Management & Edit Modes)
 **Resume file:** None
-**Next action:** Execute 08-04-PLAN.md (Instance Generation & Background Jobs)
+**Next action:** Phase 8 complete - ready for user testing and post-MVP planning
 
 ---
 
