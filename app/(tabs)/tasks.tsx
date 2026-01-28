@@ -6,130 +6,19 @@ import {
   FlatList,
   TouchableOpacity,
   RefreshControl,
-  useColorScheme,
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import FontAwesome from '@expo/vector-icons/FontAwesome';
 import { useTaskStore } from '@/lib/stores/tasks';
 import { useAuthStore } from '@/lib/stores/auth';
+import { useThemeStore } from '@/lib/stores/theme';
+import { useRecurringStore } from '@/lib/stores/recurring';
 import { Task } from '@/lib/types/database.types';
-
-const PRIORITY_COLORS = {
-  low: '#48BB78',
-  medium: '#ECC94B',
-  high: '#ED8936',
-  urgent: '#F56565',
-};
-
-const CATEGORY_ICONS: Record<string, string> = {
-  logistics: '🚗',
-  sustenance: '🍽️',
-  facilities: '🏠',
-  finance: '💰',
-  other: '📋',
-};
-
-function TaskItem({ task, onComplete, onPress }: {
-  task: Task;
-  onComplete: () => void;
-  onPress: () => void;
-}) {
-  const colorScheme = useColorScheme();
-  const isDark = colorScheme === 'dark';
-  const isCompleted = task.status === 'completed';
-
-  const formatDueDate = (date: string | null) => {
-    if (!date) return null;
-    const d = new Date(date);
-    const today = new Date();
-    const tomorrow = new Date(today);
-    tomorrow.setDate(tomorrow.getDate() + 1);
-
-    if (d.toDateString() === today.toDateString()) return 'Today';
-    if (d.toDateString() === tomorrow.toDateString()) return 'Tomorrow';
-    return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
-  };
-
-  const dueText = formatDueDate(task.due_date);
-  const isOverdue = task.due_date && new Date(task.due_date) < new Date() && !isCompleted;
-
-  return (
-    <TouchableOpacity
-      style={[styles.taskItem, isDark && styles.taskItemDark]}
-      onPress={onPress}
-      activeOpacity={0.7}
-    >
-      <TouchableOpacity
-        style={[
-          styles.checkbox,
-          isCompleted && styles.checkboxCompleted,
-        ]}
-        onPress={onComplete}
-      >
-        {isCompleted && (
-          <FontAwesome name="check" size={12} color="#FFFFFF" />
-        )}
-      </TouchableOpacity>
-
-      <View style={styles.taskContent}>
-        <View style={styles.taskHeader}>
-          <Text style={styles.categoryIcon}>
-            {CATEGORY_ICONS[task.category] || '📋'}
-          </Text>
-          <Text
-            style={[
-              styles.taskTitle,
-              isDark && styles.textDark,
-              isCompleted && styles.taskTitleCompleted,
-            ]}
-            numberOfLines={1}
-          >
-            {task.title}
-          </Text>
-        </View>
-
-        <View style={styles.taskMeta}>
-          <View
-            style={[
-              styles.priorityBadge,
-              { backgroundColor: PRIORITY_COLORS[task.priority] + '20' },
-            ]}
-          >
-            <View
-              style={[
-                styles.priorityDot,
-                { backgroundColor: PRIORITY_COLORS[task.priority] },
-              ]}
-            />
-            <Text
-              style={[
-                styles.priorityText,
-                { color: PRIORITY_COLORS[task.priority] },
-              ]}
-            >
-              {task.priority}
-            </Text>
-          </View>
-
-          {dueText && (
-            <Text
-              style={[
-                styles.dueDate,
-                isOverdue && styles.dueDateOverdue,
-              ]}
-            >
-              {dueText}
-            </Text>
-          )}
-        </View>
-      </View>
-    </TouchableOpacity>
-  );
-}
+import { TaskItem } from '@/components/TaskItem';
 
 export default function TasksScreen() {
-  const colorScheme = useColorScheme();
-  const isDark = colorScheme === 'dark';
+  const { getEffectiveTheme } = useThemeStore();
+  const isDark = getEffectiveTheme() === 'dark';
   const router = useRouter();
 
   const isLoading = useTaskStore((state) => state.isLoading);
@@ -141,6 +30,7 @@ export default function TasksScreen() {
   const getFilteredTasks = useTaskStore((state) => state.getFilteredTasks);
 
   const profile = useAuthStore((state) => state.profile);
+  const { isRecurringTemplate } = useRecurringStore();
 
   useEffect(() => {
     if (profile?.household_id) {
@@ -148,7 +38,14 @@ export default function TasksScreen() {
     }
   }, [profile?.household_id]);
 
-  const filteredTasks = getFilteredTasks();
+  // Filter out recurring templates (only show instances)
+  const filteredTasks = getFilteredTasks().filter(task => {
+    // Hide archived tasks
+    if (task.archived_at) return false;
+    // Hide recurring templates (they're not actual tasks to complete)
+    if (isRecurringTemplate(task)) return false;
+    return true;
+  });
 
   const handleTaskComplete = async (task: Task) => {
     if (task.status === 'completed') {
@@ -165,6 +62,7 @@ export default function TasksScreen() {
           key={status}
           style={[
             styles.filterChip,
+            isDark && styles.filterChipDark,
             filter.status === status && styles.filterChipActive,
           ]}
           onPress={() => setFilter({ status })}
@@ -228,7 +126,7 @@ export default function TasksScreen() {
             <RefreshControl
               refreshing={isLoading}
               onRefresh={fetchTasks}
-              tintColor="#F97316"
+              tintColor="#C75B39"
             />
           }
         />
@@ -258,10 +156,10 @@ export default function TasksScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#FFFAF0',
+    backgroundColor: '#FDF8F5', // Warm White
   },
   containerDark: {
-    backgroundColor: '#1A202C',
+    backgroundColor: '#2A1F1A', // Dark background
   },
   filterRow: {
     flexDirection: 'row',
@@ -273,14 +171,17 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 8,
     borderRadius: 20,
-    backgroundColor: '#E2E8F0',
+    backgroundColor: '#F5EEEB', // Blush Gray
+  },
+  filterChipDark: {
+    backgroundColor: '#3D2E25', // Dark surface
   },
   filterChipActive: {
-    backgroundColor: '#F97316',
+    backgroundColor: '#C75B39', // Terracotta
   },
   filterChipText: {
     fontSize: 14,
-    color: '#718096',
+    color: '#8A7F76', // Text muted
     fontWeight: '500',
   },
   filterChipTextActive: {
@@ -290,91 +191,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingBottom: 100,
   },
-  taskItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: '#FFFFFF',
-    borderRadius: 12,
-    padding: 16,
-    marginBottom: 12,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.05,
-    shadowRadius: 4,
-    elevation: 2,
-  },
-  taskItemDark: {
-    backgroundColor: '#2D3748',
-  },
-  checkbox: {
-    width: 24,
-    height: 24,
-    borderRadius: 12,
-    borderWidth: 2,
-    borderColor: '#E2E8F0',
-    marginRight: 12,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  checkboxCompleted: {
-    backgroundColor: '#48BB78',
-    borderColor: '#48BB78',
-  },
-  taskContent: {
-    flex: 1,
-  },
-  taskHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginBottom: 6,
-  },
-  categoryIcon: {
-    fontSize: 16,
-    marginRight: 8,
-  },
-  taskTitle: {
-    fontSize: 16,
-    fontWeight: '500',
-    color: '#1A202C',
-    flex: 1,
-  },
   textDark: {
-    color: '#F7FAFC',
-  },
-  taskTitleCompleted: {
-    textDecorationLine: 'line-through',
-    color: '#A0AEC0',
-  },
-  taskMeta: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-  },
-  priorityBadge: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: 8,
-    paddingVertical: 4,
-    borderRadius: 12,
-  },
-  priorityDot: {
-    width: 6,
-    height: 6,
-    borderRadius: 3,
-    marginRight: 4,
-  },
-  priorityText: {
-    fontSize: 12,
-    fontWeight: '500',
-    textTransform: 'capitalize',
-  },
-  dueDate: {
-    fontSize: 12,
-    color: '#718096',
-  },
-  dueDateOverdue: {
-    color: '#F56565',
-    fontWeight: '600',
+    color: '#FDF8F5', // Warm White
   },
   emptyState: {
     backgroundColor: '#FFFFFF',
@@ -385,7 +203,7 @@ const styles = StyleSheet.create({
     marginTop: 40,
   },
   cardDark: {
-    backgroundColor: '#2D3748',
+    backgroundColor: '#3D2E25', // Dark surface
   },
   emptyIcon: {
     fontSize: 48,
@@ -394,17 +212,17 @@ const styles = StyleSheet.create({
   emptyTitle: {
     fontSize: 20,
     fontWeight: '600',
-    color: '#1A202C',
+    color: '#3D3229', // Brown Black
     marginBottom: 8,
   },
   emptyDescription: {
     fontSize: 14,
-    color: '#718096',
+    color: '#8A7F76', // Text muted
     textAlign: 'center',
     lineHeight: 20,
   },
   textMutedDark: {
-    color: '#A0AEC0',
+    color: '#A89888', // Dark muted
   },
   voiceFab: {
     position: 'absolute',
@@ -413,10 +231,10 @@ const styles = StyleSheet.create({
     width: 48,
     height: 48,
     borderRadius: 24,
-    backgroundColor: '#6B46C1',
+    backgroundColor: '#6B8CAE', // Dusty Blue (secondary)
     alignItems: 'center',
     justifyContent: 'center',
-    shadowColor: '#6B46C1',
+    shadowColor: '#6B8CAE',
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.3,
     shadowRadius: 8,
@@ -429,10 +247,10 @@ const styles = StyleSheet.create({
     width: 56,
     height: 56,
     borderRadius: 28,
-    backgroundColor: '#F97316',
+    backgroundColor: '#C75B39', // Terracotta
     alignItems: 'center',
     justifyContent: 'center',
-    shadowColor: '#F97316',
+    shadowColor: '#C75B39',
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.3,
     shadowRadius: 8,
