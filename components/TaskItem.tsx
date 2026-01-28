@@ -66,25 +66,40 @@ export function TaskItem({ task, onComplete, onPress, showRecurringDays = false 
       return null;
     }
 
-    // Get up to 5 upcoming dates
+    // Filter to only show next 7 days from today
+    const now = new Date();
+    const nextWeek = new Date();
+    nextWeek.setDate(nextWeek.getDate() + 7);
+
+    // Get dates within next 7 days, up to 5 items
     const dates = recurringInstances
+      .filter(instance => {
+        if (!instance.due_date) return false;
+        const date = new Date(instance.due_date);
+        return date >= now && date <= nextWeek;
+      })
       .slice(0, 5)
       .map(instance => {
-        if (!instance.due_date) return null;
-        const date = new Date(instance.due_date);
+        const date = new Date(instance.due_date!);
         const today = new Date();
         const tomorrow = new Date(today);
         tomorrow.setDate(tomorrow.getDate() + 1);
 
         if (date.toDateString() === today.toDateString()) return 'Today';
         if (date.toDateString() === tomorrow.toDateString()) return 'Tomorrow';
-        return format(date, 'EEE, MMM d'); // "Mon, Jan 29"
+        return format(date, 'EEE - MMM d'); // "Mon - Jan 29" with hyphen
       })
       .filter(Boolean);
 
     if (dates.length === 0) return null;
 
-    const moreCount = recurringInstances.length - dates.length;
+    const totalInWeek = recurringInstances.filter(instance => {
+      if (!instance.due_date) return false;
+      const date = new Date(instance.due_date);
+      return date >= now && date <= nextWeek;
+    }).length;
+
+    const moreCount = totalInWeek - dates.length;
     const suffix = moreCount > 0 ? ` +${moreCount} more` : '';
 
     return dates.join(', ') + suffix;

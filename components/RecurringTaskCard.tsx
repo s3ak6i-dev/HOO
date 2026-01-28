@@ -39,7 +39,7 @@ export function RecurringTaskCard({ task, onPress }: RecurringTaskCardProps) {
   const formatOccurrenceDate = (date: Date) => {
     if (isToday(date)) return 'Today';
     if (isTomorrow(date)) return 'Tomorrow';
-    return format(date, 'EEE, MMM d'); // "Mon, Jan 29"
+    return format(date, 'EEE - MMM d'); // "Mon - Jan 29" with hyphen
   };
 
   const getPriorityColor = () => {

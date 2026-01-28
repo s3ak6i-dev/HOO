@@ -47,6 +47,21 @@ export default function TasksScreen() {
       return all.filter(task => isRecurringTemplate(task));
     }
 
+    // For "upcoming" filter, show only next 7 days tasks
+    if (filter.status === 'upcoming') {
+      const now = new Date();
+      const nextWeek = new Date();
+      nextWeek.setDate(nextWeek.getDate() + 7);
+
+      return all.filter(task => {
+        if (isRecurringTemplate(task)) return false;
+        if (!task.due_date) return false;
+
+        const dueDate = new Date(task.due_date);
+        return dueDate >= now && dueDate <= nextWeek && task.status === 'pending';
+      });
+    }
+
     // For "all" view, hide templates and show instances
     // But we'll group recurring instances by their parent for display
     const tasksMap = new Map<string, Task>();
@@ -70,14 +85,15 @@ export default function TasksScreen() {
       }
     });
 
-    // For each recurring group, show only the first instance
+    // For each recurring group, show only the first pending instance
     // and attach the group info for display
     recurringGroups.forEach((instances, parentId) => {
       if (instances.length > 0) {
-        const first = instances[0];
+        // Find first pending instance, or first completed if all completed
+        const firstPending = instances.find(i => i.status === 'pending') || instances[0];
         // Add a property to track this is representing multiple instances
-        (first as any).recurringInstances = instances;
-        tasksMap.set(`recurring-${parentId}`, first);
+        (firstPending as any).recurringInstances = instances;
+        tasksMap.set(`recurring-${parentId}`, firstPending);
       }
     });
 
@@ -96,7 +112,7 @@ export default function TasksScreen() {
 
   const StatusFilter = () => (
     <View style={styles.filterRow}>
-      {(['all', 'pending', 'completed', 'recurring'] as const).map((item) => (
+      {(['all', 'upcoming', 'pending', 'completed', 'recurring'] as const).map((item) => (
         <TouchableOpacity
           key={item}
           style={[
@@ -150,10 +166,16 @@ export default function TasksScreen() {
         <View style={[styles.emptyState, isDark && styles.cardDark]}>
           <Text style={styles.emptyIcon}>📋</Text>
           <Text style={[styles.emptyTitle, isDark && styles.textDark]}>
-            {filter.view === 'recurring' ? 'No recurring tasks' : filter.status === 'all' ? 'No tasks yet' : `No ${filter.status} tasks`}
+            {filter.view === 'recurring'
+              ? 'No recurring tasks'
+              : filter.status === 'upcoming'
+              ? 'No upcoming tasks'
+              : filter.status === 'all'
+              ? 'No tasks yet'
+              : `No ${filter.status} tasks`}
           </Text>
           <Text style={[styles.emptyDescription, isDark && styles.textMutedDark]}>
-            Tap the + button to add your first task.
+            {filter.status === 'upcoming' ? 'All clear for the next week!' : 'Tap the + button to add your first task.'}
           </Text>
         </View>
       ) : (
