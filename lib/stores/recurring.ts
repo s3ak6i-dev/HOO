@@ -317,6 +317,7 @@ export const useRecurringStore = create<RecurringState>((set, get) => ({
       }
 
       const pattern = template.recurring_pattern as RecurringPattern;
+      console.log('[generateInstancesForTemplate] Pattern:', JSON.stringify(pattern, null, 2));
 
       // Fetch existing instances
       const { data: existingInstances } = await supabase
@@ -338,15 +339,20 @@ export const useRecurringStore = create<RecurringState>((set, get) => ({
       );
 
       // Generate occurrences for the next N days
+      // Use current time as the start to avoid generating past instances
       const now = new Date();
       const endDate = addDays(now, pattern.generate_ahead_days || 7);
+      console.log('[generateInstancesForTemplate] Range:', now.toISOString(), 'to', endDate.toISOString());
+
       const occurrences = generateOccurrences(pattern, now, endDate);
+      console.log('[generateInstancesForTemplate] Generated occurrences:', occurrences.length, occurrences.map(d => d.toISOString()));
 
       // Filter out existing and excepted dates
       const newOccurrences = occurrences.filter(date => {
         const dateStr = date.toISOString();
         return !existingDates.has(dateStr) && !exceptionDates.has(dateStr);
       });
+      console.log('[generateInstancesForTemplate] New occurrences after filtering:', newOccurrences.length);
 
       if (newOccurrences.length === 0) {
         return { error: null, created: 0 };
@@ -373,11 +379,14 @@ export const useRecurringStore = create<RecurringState>((set, get) => ({
         .insert(instances);
 
       if (insertError) {
+        console.error('[generateInstancesForTemplate] Insert error:', insertError);
         return { error: insertError as Error, created: 0 };
       }
 
+      console.log('[generateInstancesForTemplate] Successfully created', instances.length, 'instances');
       return { error: null, created: instances.length };
     } catch (error) {
+      console.error('[generateInstancesForTemplate] Caught error:', error);
       return { error: error as Error, created: 0 };
     }
   },

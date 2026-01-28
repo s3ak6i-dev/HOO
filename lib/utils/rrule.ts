@@ -126,7 +126,7 @@ export function generateOccurrences(
   // Parse the dtstart
   const dtstartDate = parseISO(dtstart);
   if (!isValid(dtstartDate)) {
-    console.error('Invalid dtstart in pattern:', dtstart);
+    console.error('[generateOccurrences] Invalid dtstart in pattern:', dtstart);
     return [];
   }
 
@@ -134,15 +134,28 @@ export function generateOccurrences(
   const rangeStart = startDate || new Date();
   const rangeEnd = endDate || addDays(rangeStart, generate_ahead_days || 7);
 
+  console.log('[generateOccurrences] Input:', {
+    rruleString,
+    dtstart,
+    timezone,
+    rangeStart: rangeStart.toISOString(),
+    rangeEnd: rangeEnd.toISOString(),
+  });
+
   try {
     // Clean the rrule string (remove extra whitespace/newlines)
     const cleanRrule = rruleString.trim().replace(/\s+/g, '');
+    console.log('[generateOccurrences] Cleaned RRULE:', cleanRrule);
 
     // Reconstruct the RRule with dtstart
-    const rule = RRule.fromString(`DTSTART:${formatRRuleDate(dtstartDate)}\nRRULE:${cleanRrule}`);
+    const ruleString = `DTSTART:${formatRRuleDate(dtstartDate)}\nRRULE:${cleanRrule}`;
+    console.log('[generateOccurrences] Full RRULE string:', ruleString);
+
+    const rule = RRule.fromString(ruleString);
 
     // Generate occurrences in the range
     const occurrences = rule.between(rangeStart, rangeEnd, true);
+    console.log('[generateOccurrences] Raw occurrences from rrule.between():', occurrences.length, occurrences.map(d => d.toISOString()));
 
     // Convert to UTC for storage, respecting the pattern's timezone
     return occurrences.map(date => {
