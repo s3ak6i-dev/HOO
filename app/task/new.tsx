@@ -16,6 +16,9 @@ import FontAwesome from '@expo/vector-icons/FontAwesome';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import { useTaskStore } from '@/lib/stores/tasks';
 import { TaskPriority, TaskCategory } from '@/lib/types/database.types';
+import { RecurrencePicker } from '@/components/RecurrencePicker';
+import { RecurrenceInput } from '@/lib/types/recurring.types';
+import { useRecurringStore } from '@/lib/stores/recurring';
 
 const PRIORITIES: { value: TaskPriority; label: string; color: string }[] = [
   { value: 'low', label: 'Low', color: '#48BB78' },
@@ -46,6 +49,7 @@ export default function NewTaskScreen() {
   const router = useRouter();
 
   const createTask = useTaskStore((state) => state.createTask);
+  const createRecurringTask = useRecurringStore((state) => state.createRecurringTask);
 
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
@@ -53,6 +57,7 @@ export default function NewTaskScreen() {
   const [category, setCategory] = useState<TaskCategory>('other');
   const [dueDate, setDueDate] = useState<Date | null>(null);
   const [showDatePicker, setShowDatePicker] = useState(false);
+  const [recurrence, setRecurrence] = useState<RecurrenceInput | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleSubmit = async () => {
@@ -63,13 +68,35 @@ export default function NewTaskScreen() {
 
     setIsSubmitting(true);
 
-    const { error } = await createTask({
-      title: title.trim(),
-      description: description.trim() || null,
-      priority,
-      category,
-      due_date: dueDate?.toISOString() || null,
-    });
+    let error: Error | null = null;
+
+    if (recurrence) {
+      // Create recurring task
+      const result = await createRecurringTask(
+        {
+          title: title.trim(),
+          description: description.trim() || null,
+          priority,
+          category,
+          due_date: dueDate?.toISOString() || null,
+        },
+        {
+          ...recurrence,
+          startDate: dueDate || new Date(),
+        }
+      );
+      error = result.error;
+    } else {
+      // Create one-time task
+      const result = await createTask({
+        title: title.trim(),
+        description: description.trim() || null,
+        priority,
+        category,
+        due_date: dueDate?.toISOString() || null,
+      });
+      error = result.error;
+    }
 
     setIsSubmitting(false);
 
@@ -89,6 +116,14 @@ export default function NewTaskScreen() {
 
   const clearDueDate = () => {
     setDueDate(null);
+  };
+
+  const handleRecurrenceChange = (newRecurrence: RecurrenceInput | null) => {
+    setRecurrence(newRecurrence);
+    // If enabling recurrence and no due date, set to today
+    if (newRecurrence && !dueDate) {
+      setDueDate(new Date());
+    }
   };
 
   return (
@@ -220,6 +255,15 @@ export default function NewTaskScreen() {
             minimumDate={new Date()}
           />
         )}
+
+        <View style={styles.inputGroup}>
+          <Text style={[styles.label, isDark && styles.textDark]}>Repeat</Text>
+          <RecurrencePicker
+            value={recurrence}
+            onChange={handleRecurrenceChange}
+            startDate={dueDate || new Date()}
+          />
+        </View>
 
         <TouchableOpacity
           style={[styles.submitButton, isSubmitting && styles.submitButtonDisabled]}
