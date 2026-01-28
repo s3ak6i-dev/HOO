@@ -3,12 +3,16 @@ import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native
 import { useFonts } from 'expo-font';
 import { Stack, useRouter, useSegments } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
-import { useEffect } from 'react';
-import { useColorScheme } from 'react-native';
+import { useEffect, useRef } from 'react';
+import * as Notifications from 'expo-notifications';
 import 'react-native-reanimated';
 
 import { useAuthStore } from '@/lib/stores/auth';
-import { brand } from '@/constants/Colors';
+import { useNotificationStore } from '@/lib/stores/notifications';
+import { useThemeStore } from '@/lib/stores/theme';
+import { useRecurringStore } from '@/lib/stores/recurring';
+import { Colors } from '@/constants/Colors';
+import { NotificationData } from '@/lib/services/notifications';
 
 export {
   ErrorBoundary,
@@ -54,12 +58,18 @@ export default function RootLayout() {
 }
 
 function RootLayoutNav() {
-  const colorScheme = useColorScheme();
   const segments = useSegments();
   const router = useRouter();
+  const notificationListener = useRef<Notifications.Subscription | null>(null);
+  const responseListener = useRef<Notifications.Subscription | null>(null);
 
   const session = useAuthStore((state) => state.session);
+  const profile = useAuthStore((state) => state.profile);
   const isInitialized = useAuthStore((state) => state.isInitialized);
+  const initializeBriefings = useNotificationStore((state) => state.initializeBriefings);
+  const generateAllPendingInstances = useRecurringStore((state) => state.generateAllPendingInstances);
+  const { getEffectiveTheme } = useThemeStore();
+  const colorScheme = getEffectiveTheme();
 
   // Handle protected routes
   useEffect(() => {
@@ -76,17 +86,84 @@ function RootLayoutNav() {
     }
   }, [session, segments, isInitialized]);
 
-  // Custom theme with HOO Orange brand colors
+  // Initialize briefings when user is authenticated
+  useEffect(() => {
+    if (session) {
+      initializeBriefings();
+    }
+  }, [session]);
+
+  // Generate recurring instances on app start (client-side fallback)
+  useEffect(() => {
+    if (session && profile?.household_id) {
+      // Generate pending instances in background
+      generateAllPendingInstances().then(({ created, error }) => {
+        if (created > 0) {
+          console.log(`Generated ${created} recurring task instances`);
+        }
+        if (error) {
+          console.error('Error generating recurring instances:', error);
+        }
+      });
+    }
+  }, [session, profile?.household_id]);
+
+  // Handle notification responses (when user taps notification)
+  useEffect(() => {
+    // Listen for notifications received while app is foregrounded
+    notificationListener.current = Notifications.addNotificationReceivedListener(
+      (notification) => {
+        console.log('Notification received:', notification);
+      }
+    );
+
+    // Listen for user interaction with notifications
+    responseListener.current = Notifications.addNotificationResponseReceivedListener(
+      (response) => {
+        const data = response.notification.request.content.data as NotificationData;
+        console.log('Notification tapped:', data);
+
+        if (!data?.type) return;
+
+        switch (data.type) {
+          case 'task_reminder':
+          case 'task_assigned':
+          case 'task_completed_by_partner':
+            if (data.taskId) {
+              router.push(`/task/${data.taskId}` as any);
+            }
+            break;
+          case 'morning_briefing':
+            router.push('/briefing/morning');
+            break;
+          case 'evening_handoff':
+            router.push('/briefing/evening');
+            break;
+        }
+      }
+    );
+
+    return () => {
+      if (notificationListener.current) {
+        notificationListener.current.remove();
+      }
+      if (responseListener.current) {
+        responseListener.current.remove();
+      }
+    };
+  }, []);
+
+  // Custom theme with HOO Warm Tech palette
   const HooLightTheme = {
     ...DefaultTheme,
     colors: {
       ...DefaultTheme.colors,
-      primary: brand.primary,      // Orange
-      background: brand.cream,     // Cream
-      card: '#FFFFFF',
-      text: '#1A202C',
-      border: '#E2E8F0',
-      notification: brand.coral,   // Warm Coral
+      primary: Colors.light.primary,        // Terracotta
+      background: Colors.light.background,  // Warm White
+      card: Colors.light.card,              // White
+      text: Colors.light.text,              // Brown Black
+      border: Colors.light.border,          // Warm Gray
+      notification: Colors.light.primary,   // Terracotta
     },
   };
 
@@ -94,12 +171,12 @@ function RootLayoutNav() {
     ...DarkTheme,
     colors: {
       ...DarkTheme.colors,
-      primary: brand.primaryLight, // Lighter Orange
-      background: '#1A202C',
-      card: '#2D3748',
-      text: '#F7FAFC',
-      border: '#4A5568',
-      notification: brand.coral,   // Warm Coral
+      primary: Colors.dark.primary,         // Terracotta
+      background: Colors.dark.background,   // Dark Brown
+      card: Colors.dark.card,               // Dark Surface
+      text: Colors.dark.text,               // Warm White
+      border: Colors.dark.border,           // Dark Border
+      notification: Colors.dark.primary,    // Terracotta
     },
   };
 
@@ -109,6 +186,9 @@ function RootLayoutNav() {
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="(auth)" options={{ headerShown: false }} />
         <Stack.Screen name="modal" options={{ presentation: 'modal' }} />
+        <Stack.Screen name="briefing/morning" options={{ presentation: 'modal' }} />
+        <Stack.Screen name="briefing/evening" options={{ presentation: 'modal' }} />
+        <Stack.Screen name="settings/notifications" options={{ headerShown: true }} />
       </Stack>
     </ThemeProvider>
   );
