@@ -16,6 +16,8 @@ import FontAwesome from '@expo/vector-icons/FontAwesome';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import { useTaskStore } from '@/lib/stores/tasks';
 import { TaskPriority, TaskCategory } from '@/lib/types/database.types';
+import { useRecurringStore } from '@/lib/stores/recurring';
+import { RecurringPattern, getRecurrenceDescription } from '@/lib/types/recurring.types';
 
 const PRIORITIES: { value: TaskPriority; label: string; color: string }[] = [
   { value: 'low', label: 'Low', color: '#48BB78' },
@@ -59,7 +61,14 @@ export default function TaskDetailScreen() {
   const completeTask = useTaskStore((state) => state.completeTask);
   const uncompleteTask = useTaskStore((state) => state.uncompleteTask);
 
+  const { isRecurringInstance, isRecurringTemplate } = useRecurringStore();
+
   const task = tasks.find((t) => t.id === id);
+
+  // Detect if this is a recurring task
+  const isInstance = task && isRecurringInstance(task);
+  const isTemplate = task && isRecurringTemplate(task);
+  const isRecurring = isInstance || isTemplate;
 
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
@@ -318,6 +327,25 @@ export default function TaskDetailScreen() {
           />
         )}
 
+        {isRecurring && (
+          <View style={styles.inputGroup}>
+            <Text style={[styles.label, isDark && styles.textDark]}>Repeat</Text>
+            <View style={[styles.infoBox, isDark && styles.infoBoxDark]}>
+              <FontAwesome name="repeat" size={16} color="#6B46C1" />
+              <Text style={[styles.infoText, isDark && styles.textDark]}>
+                {isTemplate
+                  ? getRecurrenceDescription(task.recurring_pattern as RecurringPattern)
+                  : 'This is a recurring task instance'}
+              </Text>
+            </View>
+            {isInstance && (
+              <Text style={[styles.hint, isDark && styles.textMutedDark]}>
+                Changes to this task will only affect this occurrence
+              </Text>
+            )}
+          </View>
+        )}
+
         <TouchableOpacity
           style={[styles.submitButton, isSubmitting && styles.submitButtonDisabled]}
           onPress={handleSubmit}
@@ -533,5 +561,27 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: '#A0AEC0',
     textAlign: 'center',
+  },
+  infoBox: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#6B46C110',
+    borderRadius: 12,
+    paddingHorizontal: 16,
+    paddingVertical: 14,
+    gap: 12,
+  },
+  infoBoxDark: {
+    backgroundColor: '#6B46C130',
+  },
+  infoText: {
+    flex: 1,
+    fontSize: 14,
+    color: '#4A5568',
+  },
+  hint: {
+    fontSize: 12,
+    color: '#718096',
+    marginTop: 8,
   },
 });
