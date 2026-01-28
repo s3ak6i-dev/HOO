@@ -6,6 +6,7 @@ import {
   FlatList,
   TouchableOpacity,
   RefreshControl,
+  ScrollView,
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import FontAwesome from '@expo/vector-icons/FontAwesome';
@@ -111,7 +112,12 @@ export default function TasksScreen() {
   };
 
   const StatusFilter = () => (
-    <View style={styles.filterRow}>
+    <ScrollView
+      horizontal
+      showsHorizontalScrollIndicator={false}
+      style={styles.filterScrollView}
+      contentContainerStyle={styles.filterRow}
+    >
       {(['all', 'upcoming', 'pending', 'completed', 'recurring'] as const).map((item) => (
         <TouchableOpacity
           key={item}
@@ -139,7 +145,7 @@ export default function TasksScreen() {
           </Text>
         </TouchableOpacity>
       ))}
-    </View>
+    </ScrollView>
   );
 
   if (!profile?.household_id) {
@@ -229,6 +235,9 @@ const styles = StyleSheet.create({
   },
   containerDark: {
     backgroundColor: '#2A1F1A', // Dark background
+  },
+  filterScrollView: {
+    maxHeight: 56,
   },
   filterRow: {
     flexDirection: 'row',
