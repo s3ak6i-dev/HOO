@@ -38,14 +38,53 @@ export default function TasksScreen() {
     }
   }, [profile?.household_id]);
 
-  // Filter out recurring templates (only show instances)
-  const filteredTasks = getFilteredTasks().filter(task => {
-    // Hide archived tasks
-    if (task.archived_at) return false;
-    // Hide recurring templates (they're not actual tasks to complete)
-    if (isRecurringTemplate(task)) return false;
-    return true;
-  });
+  // Group recurring instances by parent_task_id
+  const groupedTasks = (() => {
+    const all = getFilteredTasks().filter(task => !task.archived_at);
+
+    if (filter.view === 'recurring') {
+      // Show only templates
+      return all.filter(task => isRecurringTemplate(task));
+    }
+
+    // For "all" view, hide templates and show instances
+    // But we'll group recurring instances by their parent for display
+    const tasksMap = new Map<string, Task>();
+    const recurringGroups = new Map<string, Task[]>();
+
+    all.forEach(task => {
+      if (isRecurringTemplate(task)) {
+        // Skip templates in "all" view
+        return;
+      }
+
+      if (task.parent_task_id) {
+        // This is a recurring instance - group by parent
+        if (!recurringGroups.has(task.parent_task_id)) {
+          recurringGroups.set(task.parent_task_id, []);
+        }
+        recurringGroups.get(task.parent_task_id)!.push(task);
+      } else {
+        // Regular task
+        tasksMap.set(task.id, task);
+      }
+    });
+
+    // For each recurring group, show only the first instance
+    // and attach the group info for display
+    recurringGroups.forEach((instances, parentId) => {
+      if (instances.length > 0) {
+        const first = instances[0];
+        // Add a property to track this is representing multiple instances
+        (first as any).recurringInstances = instances;
+        tasksMap.set(`recurring-${parentId}`, first);
+      }
+    });
+
+    return Array.from(tasksMap.values());
+  })();
+
+  const filteredTasks = groupedTasks;
 
   const handleTaskComplete = async (task: Task) => {
     if (task.status === 'completed') {
@@ -57,23 +96,30 @@ export default function TasksScreen() {
 
   const StatusFilter = () => (
     <View style={styles.filterRow}>
-      {(['all', 'pending', 'completed'] as const).map((status) => (
+      {(['all', 'pending', 'completed', 'recurring'] as const).map((item) => (
         <TouchableOpacity
-          key={status}
+          key={item}
           style={[
             styles.filterChip,
             isDark && styles.filterChipDark,
-            filter.status === status && styles.filterChipActive,
+            (item === 'recurring' ? filter.view === 'recurring' : filter.status === item) && styles.filterChipActive,
+            item === 'recurring' && styles.filterChipRecurring,
           ]}
-          onPress={() => setFilter({ status })}
+          onPress={() => {
+            if (item === 'recurring') {
+              setFilter({ view: 'recurring', status: 'all' });
+            } else {
+              setFilter({ view: 'all', status: item });
+            }
+          }}
         >
           <Text
             style={[
               styles.filterChipText,
-              filter.status === status && styles.filterChipTextActive,
+              (item === 'recurring' ? filter.view === 'recurring' : filter.status === item) && styles.filterChipTextActive,
             ]}
           >
-            {status === 'all' ? 'All' : status.charAt(0).toUpperCase() + status.slice(1)}
+            {item === 'all' ? 'All' : item.charAt(0).toUpperCase() + item.slice(1)}
           </Text>
         </TouchableOpacity>
       ))}
@@ -104,7 +150,7 @@ export default function TasksScreen() {
         <View style={[styles.emptyState, isDark && styles.cardDark]}>
           <Text style={styles.emptyIcon}>📋</Text>
           <Text style={[styles.emptyTitle, isDark && styles.textDark]}>
-            {filter.status === 'all' ? 'No tasks yet' : `No ${filter.status} tasks`}
+            {filter.view === 'recurring' ? 'No recurring tasks' : filter.status === 'all' ? 'No tasks yet' : `No ${filter.status} tasks`}
           </Text>
           <Text style={[styles.emptyDescription, isDark && styles.textMutedDark]}>
             Tap the + button to add your first task.
@@ -119,6 +165,7 @@ export default function TasksScreen() {
               task={item}
               onComplete={() => handleTaskComplete(item)}
               onPress={() => router.push(`/task/${item.id}` as any)}
+              showRecurringDays={filter.view !== 'recurring'}
             />
           )}
           contentContainerStyle={styles.listContent}
@@ -178,6 +225,9 @@ const styles = StyleSheet.create({
   },
   filterChipActive: {
     backgroundColor: '#C75B39', // Terracotta
+  },
+  filterChipRecurring: {
+    // Special styling for recurring chip when active
   },
   filterChipText: {
     fontSize: 14,

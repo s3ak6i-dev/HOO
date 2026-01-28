@@ -3,10 +3,18 @@ import { supabase } from '../supabase';
 import { Task, TaskInsert, TaskUpdate, TaskStatus } from '../types/database.types';
 import { useAuthStore } from './auth';
 import { RealtimeChannel } from '@supabase/supabase-js';
+import {
+  scheduleTaskReminder,
+  cancelTaskReminder,
+  notifyPartnerCompletedTask,
+  notifyTaskAssigned,
+} from '../services/notifications';
+import { useNotificationStore } from './notifications';
 
 type TaskFilter = {
   status: TaskStatus | 'all';
   assignee: 'me' | 'partner' | 'all';
+  view: 'all' | 'recurring'; // New: toggle between all tasks and recurring-only view
 };
 
 interface TaskState {
@@ -24,6 +32,10 @@ interface TaskState {
   uncompleteTask: (id: string) => Promise<{ error: Error | null }>;
   setFilter: (filter: Partial<TaskFilter>) => void;
   getFilteredTasks: () => Task[];
+  getTodaysTasks: () => Task[];
+  getMyPendingTasks: () => Task[];
+  getPartnerPendingTasks: () => Task[];
+  getHomeStatus: () => 'calm' | 'busy' | 'hectic';
   subscribeToRealtime: () => void;
   unsubscribeFromRealtime: () => void;
 }
@@ -34,6 +46,7 @@ export const useTaskStore = create<TaskState>((set, get) => ({
   filter: {
     status: 'all',
     assignee: 'all',
+    view: 'all',
   },
   realtimeChannel: null,
 
@@ -91,6 +104,29 @@ export const useTaskStore = create<TaskState>((set, get) => ({
       tasks: [data, ...state.tasks],
     }));
 
+    // Schedule reminder if task has a due date and reminders are enabled
+    const notificationState = useNotificationStore.getState();
+    if (
+      data.due_date &&
+      notificationState.hasPermission &&
+      notificationState.notificationsEnabled &&
+      notificationState.taskRemindersEnabled
+    ) {
+      await scheduleTaskReminder(data, notificationState.reminderMinutesBefore);
+    }
+
+    // Notify partner if task is assigned to them
+    if (
+      data.assigned_to &&
+      data.assigned_to !== user.id &&
+      notificationState.hasPermission &&
+      notificationState.notificationsEnabled &&
+      notificationState.partnerNotificationsEnabled
+    ) {
+      const assignerName = profile.full_name || 'Your partner';
+      await notifyTaskAssigned(assignerName, data.title, data.id);
+    }
+
     return { error: null };
   },
 
@@ -138,7 +174,28 @@ export const useTaskStore = create<TaskState>((set, get) => ({
       completed_at: new Date().toISOString(),
     };
 
-    return get().updateTask(id, updates);
+    const result = await get().updateTask(id, updates);
+
+    // Notify partner if task was assigned to them
+    if (!result.error) {
+      const task = get().tasks.find((t) => t.id === id);
+      const user = useAuthStore.getState().user;
+      const profile = useAuthStore.getState().profile;
+      const notificationState = useNotificationStore.getState();
+
+      if (
+        task &&
+        task.assigned_to !== user?.id &&
+        notificationState.hasPermission &&
+        notificationState.notificationsEnabled &&
+        notificationState.partnerNotificationsEnabled
+      ) {
+        const completerName = profile?.full_name || 'Your partner';
+        await notifyPartnerCompletedTask(completerName, task.title, task.id);
+      }
+    }
+
+    return result;
   },
 
   uncompleteTask: async (id) => {
@@ -176,6 +233,76 @@ export const useTaskStore = create<TaskState>((set, get) => ({
 
       return true;
     });
+  },
+
+  getTodaysTasks: () => {
+    const { tasks } = get();
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const tomorrow = new Date(today);
+    tomorrow.setDate(tomorrow.getDate() + 1);
+
+    return tasks
+      .filter((task) => {
+        if (task.status === 'completed') return false;
+        if (!task.due_date) return false;
+        const dueDate = new Date(task.due_date);
+        return dueDate >= today && dueDate < tomorrow;
+      })
+      .sort((a, b) => {
+        // Sort by priority (urgent > high > medium > low)
+        const priorityOrder = { urgent: 0, high: 1, medium: 2, low: 3 };
+        return priorityOrder[a.priority] - priorityOrder[b.priority];
+      });
+  },
+
+  getMyPendingTasks: () => {
+    const { tasks } = get();
+    const user = useAuthStore.getState().user;
+
+    return tasks.filter(
+      (task) => task.status === 'pending' && task.assigned_to === user?.id
+    );
+  },
+
+  getPartnerPendingTasks: () => {
+    const { tasks } = get();
+    const user = useAuthStore.getState().user;
+
+    return tasks.filter(
+      (task) => task.status === 'pending' && task.assigned_to !== user?.id
+    );
+  },
+
+  getHomeStatus: () => {
+    const { tasks } = get();
+    const user = useAuthStore.getState().user;
+
+    // Get my pending tasks
+    const myPendingTasks = tasks.filter(
+      (task) => task.status === 'pending' && task.assigned_to === user?.id
+    );
+
+    // Count urgent/high priority tasks
+    const urgentCount = myPendingTasks.filter(
+      (t) => t.priority === 'urgent' || t.priority === 'high'
+    ).length;
+
+    // Count overdue tasks
+    const now = new Date();
+    const overdueCount = myPendingTasks.filter(
+      (t) => t.due_date && new Date(t.due_date) < now
+    ).length;
+
+    const totalPending = myPendingTasks.length;
+
+    // Determine status
+    if (overdueCount > 2 || urgentCount > 3 || totalPending > 10) {
+      return 'hectic';
+    } else if (overdueCount > 0 || urgentCount > 1 || totalPending > 5) {
+      return 'busy';
+    }
+    return 'calm';
   },
 
   subscribeToRealtime: () => {

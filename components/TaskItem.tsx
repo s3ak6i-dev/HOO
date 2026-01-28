@@ -1,7 +1,7 @@
 // components/TaskItem.tsx
 // Task list item component with recurring task support
 
-import React from 'react';
+import React, { useMemo } from 'react';
 import {
   View,
   Text,
@@ -15,6 +15,7 @@ import { Task } from '@/lib/types/database.types';
 import { useRecurringStore } from '@/lib/stores/recurring';
 import { useThemeStore } from '@/lib/stores/theme';
 import { priorityColors } from '@/constants/Colors';
+import { format } from 'date-fns';
 
 const PRIORITY_COLORS = priorityColors;
 
@@ -45,15 +46,49 @@ interface TaskItemProps {
   task: Task;
   onComplete: () => void;
   onPress: () => void;
+  showRecurringDays?: boolean;
 }
 
-export function TaskItem({ task, onComplete, onPress }: TaskItemProps) {
+export function TaskItem({ task, onComplete, onPress, showRecurringDays = false }: TaskItemProps) {
   const { getEffectiveTheme } = useThemeStore();
   const isDark = getEffectiveTheme() === 'dark';
   const isCompleted = task.status === 'completed';
 
   const { isRecurringInstance, skipInstance } = useRecurringStore();
   const isInstance = isRecurringInstance(task);
+
+  // Get recurring instances if available (set by tasks screen)
+  const recurringInstances = (task as any).recurringInstances as Task[] | undefined;
+
+  // Format recurring days for display
+  const recurringDaysText = useMemo(() => {
+    if (!showRecurringDays || !recurringInstances || recurringInstances.length === 0) {
+      return null;
+    }
+
+    // Get up to 5 upcoming dates
+    const dates = recurringInstances
+      .slice(0, 5)
+      .map(instance => {
+        if (!instance.due_date) return null;
+        const date = new Date(instance.due_date);
+        const today = new Date();
+        const tomorrow = new Date(today);
+        tomorrow.setDate(tomorrow.getDate() + 1);
+
+        if (date.toDateString() === today.toDateString()) return 'Today';
+        if (date.toDateString() === tomorrow.toDateString()) return 'Tomorrow';
+        return format(date, 'EEE, MMM d'); // "Mon, Jan 29"
+      })
+      .filter(Boolean);
+
+    if (dates.length === 0) return null;
+
+    const moreCount = recurringInstances.length - dates.length;
+    const suffix = moreCount > 0 ? ` +${moreCount} more` : '';
+
+    return dates.join(', ') + suffix;
+  }, [showRecurringDays, recurringInstances]);
 
   const formatDueDate = (date: string | null) => {
     if (!date) return null;
@@ -173,6 +208,15 @@ export function TaskItem({ task, onComplete, onPress }: TaskItemProps) {
             </TouchableOpacity>
           )}
         </View>
+
+        {recurringDaysText && (
+          <View style={styles.recurringDaysContainer}>
+            <FontAwesome name="repeat" size={10} color="#6B46C1" style={styles.recurringIcon} />
+            <Text style={[styles.recurringDaysText, isDark && styles.recurringDaysTextDark]} numberOfLines={1}>
+              {recurringDaysText}
+            </Text>
+          </View>
+        )}
       </View>
     </TouchableOpacity>
   );
@@ -282,5 +326,25 @@ const styles = StyleSheet.create({
     backgroundColor: '#FED7D7',
     justifyContent: 'center',
     alignItems: 'center',
+  },
+  recurringDaysContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginTop: 6,
+    paddingTop: 6,
+    borderTopWidth: 1,
+    borderTopColor: '#F5EEEB',
+  },
+  recurringIcon: {
+    marginRight: 6,
+  },
+  recurringDaysText: {
+    fontSize: 12,
+    color: '#6B46C1',
+    fontWeight: '500',
+    flex: 1,
+  },
+  recurringDaysTextDark: {
+    color: '#9F7AEA',
   },
 });
