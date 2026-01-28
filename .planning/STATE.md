@@ -13,9 +13,9 @@ See: `.planning/PROJECT.md` (updated January 2025)
 
 **Milestone:** v2.0 Post-MVP
 **Phase:** 8 of 8
-**Plan:** 2 of 5
+**Plan:** 4 of 5
 **Status:** In progress
-**Last activity:** 2026-01-28 - Completed 08-02-PLAN.md
+**Last activity:** 2026-01-28 - Completed 08-04-PLAN.md
 
 ```
 [✓] PROJECT.md created
@@ -26,10 +26,12 @@ See: `.planning/PROJECT.md` (updated January 2025)
 [✓] Phase 8 research completed
 [✓] Phase 8 Plan 01 completed (Database Schema)
 [✓] Phase 8 Plan 02 completed (Recurrence Engine)
-[ ] Phase 8 Plans 03-05
+[✓] Phase 8 Plan 03 completed (Recurring UI Components)
+[✓] Phase 8 Plan 04 completed (Automatic Generation)
+[ ] Phase 8 Plan 05
 ```
 
-**Progress:** Phase 8: [██░░░] 40% (2/5 plans complete)
+**Progress:** Phase 8: [████░] 80% (4/5 plans complete)
 
 ---
 
@@ -58,6 +60,20 @@ See: `.planning/PROJECT.md` (updated January 2025)
    - Implemented Zustand recurring store with CRUD operations
    - Client-side instance generation with exception handling
    - Commits: 67bdab3, 88f0676, 6681de3
+
+4. **Plan 08-03 Completed** (January 28, 2026)
+   - Created RecurrencePicker component with preset patterns
+   - Integrated with task creation/editing flows
+   - Added recurring task UI indicators
+   - Commit: 1a331aa
+
+5. **Plan 08-04 Completed** (January 28, 2026)
+   - Created Supabase Edge Function for instance generation
+   - Set up pg_cron for daily automated generation
+   - Added monthly archive and quarterly cleanup jobs
+   - Implemented client-side fallback generation on app startup
+   - DPDP-compliant data retention policies
+   - Commits: 0485b0b, 7168065, 53d9b97
 
 ### January 2025 - Project Initialization
 
@@ -105,6 +121,9 @@ See: `.planning/PROJECT.md` (updated January 2025)
 | Store timezone with patterns | Proper DST transitions for Indian timezones | Jan 2026 |
 | Natural language parsing | Quick voice capture of recurring tasks | Jan 2026 |
 | Client-side instance generation | Supplement to server cron, ensures availability | Jan 2026 |
+| pg_cron for server-side scheduling | Built into Supabase, no external service needed | Jan 2026 |
+| Edge Function for generation | rrule needs JavaScript runtime for complex patterns | Jan 2026 |
+| 30-day archive, 90-day deletion | DPDP Act compliance with reasonable history | Jan 2026 |
 
 ---
 
@@ -135,9 +154,9 @@ None currently.
 ## Session Continuity
 
 **Last session:** January 28, 2026
-**Stopped at:** Completed 08-02-PLAN.md (Recurrence Engine)
+**Stopped at:** Completed 08-04-PLAN.md (Automatic Generation)
 **Resume file:** None
-**Next action:** Execute 08-03-PLAN.md (Recurring UI Components)
+**Next action:** Execute 08-05-PLAN.md (Testing & Polish)
 
 ---
 
