@@ -11,22 +11,44 @@ See: `.planning/PROJECT.md` (updated January 2025)
 
 ## Current Position
 
-**Milestone:** v1.0 MVP
-**Phase:** 1 of 7
-**Status:** Ready to execute
+**Milestone:** v2.0 Post-MVP
+**Phase:** 8 of 8
+**Plan:** 1 of 5
+**Status:** In progress
+**Last activity:** 2026-01-28 - Completed 08-01-PLAN.md
 
 ```
 [✓] PROJECT.md created
 [✓] Research completed
-[✓] REQUIREMENTS.md defined (54 requirements)
-[✓] ROADMAP.md created (7 phases)
-[✓] Phase 1 planned (5 plans in 3 waves)
-[ ] Phase 1 execution
+[✓] REQUIREMENTS.md defined (58 requirements)
+[✓] ROADMAP.md created (8 phases)
+[✓] Phases 1-7 completed (v1.0 MVP)
+[✓] Phase 8 research completed
+[✓] Phase 8 Plan 01 completed (Database Schema)
+[ ] Phase 8 Plans 02-05
 ```
+
+**Progress:** Phase 8: [█░░░░] 20% (1/5 plans complete)
 
 ---
 
 ## Recent Progress
+
+### January 2026 - Phase 8: Recurring Tasks
+
+1. **Phase 8 Research Completed** (January 28, 2026)
+   - Standard stack identified: rrule + pg_cron + date-fns-tz
+   - Architecture patterns documented
+   - Industry best practices captured
+   - Edge cases and pitfalls analyzed
+
+2. **Plan 08-01 Completed** (January 28, 2026)
+   - Created database migration 00005_recurring_tasks.sql
+   - Added recurring columns to tasks table (is_recurring, recurring_pattern, parent_task_id, archived_at)
+   - Created recurring_exceptions table with RLS policies
+   - Built TypeScript types for recurring patterns
+   - Updated database.types.ts with recurring fields
+   - Commit: e8df5e7
 
 ### January 2025 - Project Initialization
 
@@ -66,6 +88,19 @@ See: `.planning/PROJECT.md` (updated January 2025)
 | Voice-first capture | Core differentiator | Jan 2025 |
 | No-Nag system | Relationship protection | Jan 2025 |
 | YOLO mode | Faster execution | Jan 2025 |
+| RRULE format for recurrence | RFC-5545 standard, rrule.js compatible | Jan 2026 |
+| Parent-template + instances pattern | Industry standard, supports partial edits | Jan 2026 |
+| JSONB for recurring_pattern | Flexible storage, queryable | Jan 2026 |
+| Soft-delete with archived_at | DPDP compliance, history preserved | Jan 2026 |
+
+---
+
+## Accumulated Context
+
+### Roadmap Evolution
+- Phase 8 added: Recurring Tasks & Automation (v2.0 Post-MVP feature)
+- Research completed January 28, 2026
+- Standard stack identified: rrule + pg_cron + date-fns-tz
 
 ---
 
@@ -86,8 +121,10 @@ None currently.
 
 ## Session Continuity
 
-**Last session:** January 2025
-**Next action:** `/gsd:execute-phase 1`
+**Last session:** January 28, 2026
+**Stopped at:** Completed 08-01-PLAN.md (Recurring Tasks Database Schema)
+**Resume file:** None
+**Next action:** Execute 08-02-PLAN.md (UI Components)
 
 ---
 
