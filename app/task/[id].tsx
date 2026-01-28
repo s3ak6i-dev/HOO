@@ -15,9 +15,10 @@ import { useRouter, useLocalSearchParams } from 'expo-router';
 import FontAwesome from '@expo/vector-icons/FontAwesome';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import { useTaskStore } from '@/lib/stores/tasks';
-import { TaskPriority, TaskCategory } from '@/lib/types/database.types';
+import { TaskPriority, TaskCategory, Task } from '@/lib/types/database.types';
 import { useRecurringStore } from '@/lib/stores/recurring';
-import { RecurringPattern, getRecurrenceDescription } from '@/lib/types/recurring.types';
+import { RecurringPattern, getRecurrenceDescription, RecurringEditMode } from '@/lib/types/recurring.types';
+import { RecurringEditModal } from '@/components/RecurringEditModal';
 
 const PRIORITIES: { value: TaskPriority; label: string; color: string }[] = [
   { value: 'low', label: 'Low', color: '#48BB78' },
@@ -61,7 +62,7 @@ export default function TaskDetailScreen() {
   const completeTask = useTaskStore((state) => state.completeTask);
   const uncompleteTask = useTaskStore((state) => state.uncompleteTask);
 
-  const { isRecurringInstance, isRecurringTemplate } = useRecurringStore();
+  const { isRecurringInstance, isRecurringTemplate, editInstance, skipInstance } = useRecurringStore();
 
   const task = tasks.find((t) => t.id === id);
 
@@ -78,6 +79,8 @@ export default function TaskDetailScreen() {
   const [showDatePicker, setShowDatePicker] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
+  const [showEditModeModal, setShowEditModeModal] = useState(false);
+  const [pendingUpdates, setPendingUpdates] = useState<Partial<Task> | null>(null);
 
   useEffect(() => {
     if (task) {
@@ -106,15 +109,45 @@ export default function TaskDetailScreen() {
       return;
     }
 
-    setIsSubmitting(true);
-
-    const { error } = await updateTask(task.id, {
+    const updates: Partial<Task> = {
       title: title.trim(),
       description: description.trim() || null,
       priority,
       category,
       due_date: dueDate?.toISOString() || null,
-    });
+    };
+
+    // For recurring tasks, show edit mode selection
+    if (isRecurring) {
+      setPendingUpdates(updates);
+      setShowEditModeModal(true);
+      return;
+    }
+
+    // For non-recurring tasks, just update
+    await saveTask(updates);
+  };
+
+  const handleEditModeSelect = async (mode: RecurringEditMode) => {
+    if (!task || !pendingUpdates) return;
+
+    setIsSubmitting(true);
+
+    const { error } = await editInstance(task.id, pendingUpdates, mode);
+
+    setIsSubmitting(false);
+
+    if (error) {
+      showAlert('Error', error.message);
+    } else {
+      router.back();
+    }
+  };
+
+  const saveTask = async (updates: Partial<Task>) => {
+    setIsSubmitting(true);
+
+    const { error } = await updateTask(task!.id, updates);
 
     setIsSubmitting(false);
 
@@ -167,6 +200,28 @@ export default function TaskDetailScreen() {
 
   const clearDueDate = () => {
     setDueDate(null);
+  };
+
+  const handleSkipInstance = () => {
+    showAlert(
+      'Skip This Occurrence',
+      'This will skip just this occurrence. The task will repeat as scheduled on future dates.',
+      [
+        { text: 'Cancel', style: 'cancel' },
+        {
+          text: 'Skip',
+          style: 'destructive',
+          onPress: async () => {
+            const { error } = await skipInstance(task!.id);
+            if (error) {
+              showAlert('Error', error.message);
+            } else {
+              router.back();
+            }
+          },
+        },
+      ]
+    );
   };
 
   const isCompleted = task.status === 'completed';
@@ -340,10 +395,20 @@ export default function TaskDetailScreen() {
             </View>
             {isInstance && (
               <Text style={[styles.hint, isDark && styles.textMutedDark]}>
-                Changes to this task will only affect this occurrence
+                Editing will show options to change this occurrence only or all future occurrences
               </Text>
             )}
           </View>
+        )}
+
+        {isInstance && (
+          <TouchableOpacity
+            style={styles.skipButton}
+            onPress={handleSkipInstance}
+          >
+            <FontAwesome name="forward" size={16} color="#F56565" />
+            <Text style={styles.skipButtonText}>Skip this occurrence</Text>
+          </TouchableOpacity>
         )}
 
         <TouchableOpacity
@@ -368,6 +433,16 @@ export default function TaskDetailScreen() {
           </Text>
         )}
       </View>
+
+      {task && (
+        <RecurringEditModal
+          visible={showEditModeModal}
+          onClose={() => setShowEditModeModal(false)}
+          onSelect={handleEditModeSelect}
+          taskTitle={task.title}
+          actionType="edit"
+        />
+      )}
     </ScrollView>
   );
 }
@@ -583,5 +658,22 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: '#718096',
     marginTop: 8,
+  },
+  skipButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+    paddingVertical: 12,
+    paddingHorizontal: 16,
+    backgroundColor: '#FED7D7',
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: '#F56565',
+  },
+  skipButtonText: {
+    fontSize: 14,
+    color: '#F56565',
+    fontWeight: '600',
   },
 });
