@@ -1,6 +1,8 @@
 // Database types for Supabase tables
 // Note: Regenerate with `npx supabase gen types typescript` after schema changes
 
+import { RecurringPattern, ExceptionReason } from './recurring.types';
+
 export type Json =
   | string
   | number
@@ -87,6 +89,10 @@ export interface Database {
           completed_at: string | null;
           created_at: string;
           updated_at: string;
+          is_recurring: boolean;
+          recurring_pattern: RecurringPattern | null;
+          parent_task_id: string | null;
+          archived_at: string | null;
         };
         Insert: {
           id?: string;
@@ -102,6 +108,10 @@ export interface Database {
           completed_at?: string | null;
           created_at?: string;
           updated_at?: string;
+          is_recurring?: boolean;
+          recurring_pattern?: RecurringPattern | null;
+          parent_task_id?: string | null;
+          archived_at?: string | null;
         };
         Update: {
           id?: string;
@@ -117,6 +127,10 @@ export interface Database {
           completed_at?: string | null;
           created_at?: string;
           updated_at?: string;
+          is_recurring?: boolean;
+          recurring_pattern?: RecurringPattern | null;
+          parent_task_id?: string | null;
+          archived_at?: string | null;
         };
       };
       household_invitations: {
@@ -163,6 +177,29 @@ export interface Database {
           updated_at?: string;
         };
       };
+      recurring_exceptions: {
+        Row: {
+          id: string;
+          parent_task_id: string;
+          exception_date: string;
+          reason: ExceptionReason;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          parent_task_id: string;
+          exception_date: string;
+          reason: ExceptionReason;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          parent_task_id?: string;
+          exception_date?: string;
+          reason?: ExceptionReason;
+          created_at?: string;
+        };
+      };
     };
     Views: {};
     Functions: {
@@ -194,13 +231,16 @@ export type Profile = Tables<'profiles'>;
 export type Household = Tables<'households'>;
 export type Task = Tables<'tasks'>;
 export type HouseholdInvitation = Tables<'household_invitations'>;
+export type RecurringExceptionRow = Tables<'recurring_exceptions'>;
 
 export type ProfileInsert = InsertTables<'profiles'>;
 export type HouseholdInsert = InsertTables<'households'>;
 export type TaskInsert = InsertTables<'tasks'>;
 export type HouseholdInvitationInsert = InsertTables<'household_invitations'>;
+export type RecurringExceptionInsert = InsertTables<'recurring_exceptions'>;
 
 export type ProfileUpdate = UpdateTables<'profiles'>;
 export type HouseholdUpdate = UpdateTables<'households'>;
 export type TaskUpdate = UpdateTables<'tasks'>;
 export type HouseholdInvitationUpdate = UpdateTables<'household_invitations'>;
+export type RecurringExceptionUpdate = UpdateTables<'recurring_exceptions'>;
