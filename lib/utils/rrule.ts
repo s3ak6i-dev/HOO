@@ -78,7 +78,12 @@ export function createRRuleString(input: RecurrenceInput): string {
   // Return the RRULE string without DTSTART (we store dtstart separately)
   const ruleStr = rule.toString();
   // Remove DTSTART from the string as we store it in the pattern object
-  return ruleStr.replace(/DTSTART:[^\n;]+;?/g, '').replace(/^RRULE:/, '');
+  // Also clean up any extra whitespace
+  return ruleStr
+    .replace(/DTSTART:[^\n;]+;?/g, '')
+    .replace(/^RRULE:/, '')
+    .trim()
+    .replace(/\s+/g, '');
 }
 
 /**
@@ -130,8 +135,11 @@ export function generateOccurrences(
   const rangeEnd = endDate || addDays(rangeStart, generate_ahead_days || 7);
 
   try {
+    // Clean the rrule string (remove extra whitespace/newlines)
+    const cleanRrule = rruleString.trim().replace(/\s+/g, '');
+
     // Reconstruct the RRule with dtstart
-    const rule = RRule.fromString(`DTSTART:${formatRRuleDate(dtstartDate)}\nRRULE:${rruleString}`);
+    const rule = RRule.fromString(`DTSTART:${formatRRuleDate(dtstartDate)}\nRRULE:${cleanRrule}`);
 
     // Generate occurrences in the range
     const occurrences = rule.between(rangeStart, rangeEnd, true);
