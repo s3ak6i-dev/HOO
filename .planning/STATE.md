@@ -13,9 +13,9 @@ See: `.planning/PROJECT.md` (updated January 2025)
 
 **Milestone:** v2.0 Post-MVP
 **Phase:** 9 of 9
-**Plan:** 1 of 5
+**Plan:** 2 of 5
 **Status:** Executing Phase 9
-**Last activity:** 2026-01-29 - Completed 09-01-PLAN.md (Analytics Database Schema)
+**Last activity:** 2026-01-29 - Completed 09-02-PLAN.md (Analytics Edge Function)
 
 ```
 [✓] PROJECT.md created
@@ -26,17 +26,34 @@ See: `.planning/PROJECT.md` (updated January 2025)
 [✓] Phase 8 completed (Recurring Tasks)
 [✓] Phase 9 research completed
 [✓] Phase 9 Plan 01 completed (Analytics Database Schema)
-[ ] Phase 9 Plan 02 (Analytics Computation Edge Function)
+[✓] Phase 9 Plan 02 completed (Analytics Edge Function)
 [ ] Phase 9 Plan 03 (Analytics Store)
 [ ] Phase 9 Plan 04 (Dashboard UI)
 [ ] Phase 9 Plan 05 (AI Insights Integration)
 ```
 
-**Progress:** Phase 9: [█░░░░] 20% (1/5 plans complete)
+**Progress:** Phase 9: [██░░░] 40% (2/5 plans complete)
 
 ---
 
 ## Recent Progress
+
+### January 2026 - Phase 9: Insights & Analytics Dashboard
+
+7. **Plan 09-01 Completed** (January 29, 2026)
+   - Created analytics_snapshots table migration
+   - Added JSONB columns for metrics, category_breakdown, trends, ai_insights
+   - RLS policies for authenticated users (select) and service_role (all)
+   - TypeScript types for analytics data structures
+   - Commits: see 09-01-SUMMARY.md
+
+8. **Plan 09-02 Completed** (January 29, 2026)
+   - Created generate-analytics-snapshot Edge Function
+   - Compute metrics from task data (completion, velocity, balance)
+   - Generate AI insights using GPT-4o with No-Nag principle
+   - Graceful fallback when OPENAI_API_KEY not set
+   - pg_cron job scheduled for daily generation at 1am IST
+   - Commits: 51baaa5, 0e1e133
 
 ### January 2026 - Phase 8: Recurring Tasks
 
@@ -142,6 +159,9 @@ See: `.planning/PROJECT.md` (updated January 2025)
 | Pre-computed analytics snapshots | Fast queries instead of client-side calculation | Jan 2026 |
 | JSONB for analytics metrics | Flexible schema evolution without migrations | Jan 2026 |
 | Service role only for analytics writes | Edge Functions compute, not client-side | Jan 2026 |
+| GPT-4o with JSON mode for AI insights | Structured output ensures consistent parsing | Jan 2026 |
+| Graceful fallback for missing OpenAI key | App works without AI features for local dev | Jan 2026 |
+| Schedule analytics at 1am IST | Low activity period, fresh data for morning | Jan 2026 |
 
 ---
 
@@ -173,9 +193,9 @@ None currently.
 ## Session Continuity
 
 **Last session:** January 29, 2026
-**Stopped at:** Completed 09-01-PLAN.md (Analytics Database Schema)
+**Stopped at:** Completed 09-02-PLAN.md (Analytics Edge Function)
 **Resume file:** None
-**Next action:** Execute Plan 09-02: Analytics Computation Edge Function
+**Next action:** Execute Plan 09-03: Analytics Store
 
 ---
 
@@ -187,7 +207,7 @@ None currently.
 | `.planning/config.json` | GSD configuration | Jan 2025 |
 | `.planning/REQUIREMENTS.md` | v1 requirements | Jan 2025 |
 | `.planning/ROADMAP.md` | Phase roadmap | Jan 2025 |
-| `.planning/STATE.md` | This file | Jan 2025 |
+| `.planning/STATE.md` | This file | Jan 2029 |
 | `.planning/research/STACK.md` | Tech stack research | Jan 2025 |
 | `.planning/research/FEATURES.md` | Feature research | Jan 2025 |
 | `.planning/research/ARCHITECTURE.md` | Architecture research | Jan 2025 |
