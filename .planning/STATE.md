@@ -5,17 +5,17 @@
 See: `.planning/PROJECT.md` (updated January 2025)
 
 **Core value:** Make invisible household mental load visible, shareable, and manageable
-**Current focus:** Phase 1 - Foundation & Auth
+**Current focus:** Phase 9 - Insights & Analytics Dashboard
 
 ---
 
 ## Current Position
 
 **Milestone:** v2.0 Post-MVP
-**Phase:** 8 of 8
-**Plan:** 5 of 5
-**Status:** Phase complete
-**Last activity:** 2026-01-28 - Completed 08-05-PLAN.md
+**Phase:** 9 of 9
+**Plan:** 1 of 5
+**Status:** Executing Phase 9
+**Last activity:** 2026-01-29 - Completed 09-01-PLAN.md (Analytics Database Schema)
 
 ```
 [✓] PROJECT.md created
@@ -23,15 +23,16 @@ See: `.planning/PROJECT.md` (updated January 2025)
 [✓] REQUIREMENTS.md defined (58 requirements)
 [✓] ROADMAP.md created (8 phases)
 [✓] Phases 1-7 completed (v1.0 MVP)
-[✓] Phase 8 research completed
-[✓] Phase 8 Plan 01 completed (Database Schema)
-[✓] Phase 8 Plan 02 completed (Recurrence Engine)
-[✓] Phase 8 Plan 03 completed (Recurring UI Components)
-[✓] Phase 8 Plan 04 completed (Automatic Generation)
-[✓] Phase 8 Plan 05 completed (Instance Management & Edit Modes)
+[✓] Phase 8 completed (Recurring Tasks)
+[✓] Phase 9 research completed
+[✓] Phase 9 Plan 01 completed (Analytics Database Schema)
+[ ] Phase 9 Plan 02 (Analytics Computation Edge Function)
+[ ] Phase 9 Plan 03 (Analytics Store)
+[ ] Phase 9 Plan 04 (Dashboard UI)
+[ ] Phase 9 Plan 05 (AI Insights Integration)
 ```
 
-**Progress:** Phase 8: [█████] 100% (5/5 plans complete)
+**Progress:** Phase 9: [█░░░░] 20% (1/5 plans complete)
 
 ---
 
@@ -138,6 +139,9 @@ See: `.planning/PROJECT.md` (updated January 2025)
 | Skip button in task list | Quick access to skip recurring instances | Jan 2026 |
 | Filter templates from task list | Templates are patterns, not actionable tasks | Jan 2026 |
 | Confirmation for skip action | Prevents accidental skips with clear explanation | Jan 2026 |
+| Pre-computed analytics snapshots | Fast queries instead of client-side calculation | Jan 2026 |
+| JSONB for analytics metrics | Flexible schema evolution without migrations | Jan 2026 |
+| Service role only for analytics writes | Edge Functions compute, not client-side | Jan 2026 |
 
 ---
 
@@ -147,6 +151,7 @@ See: `.planning/PROJECT.md` (updated January 2025)
 - Phase 8 added: Recurring Tasks & Automation (v2.0 Post-MVP feature)
 - Research completed January 28, 2026
 - Standard stack identified: rrule + pg_cron + date-fns-tz
+- Phase 9 added: Insights & Analytics Dashboard (January 29, 2026)
 
 ---
 
@@ -167,10 +172,10 @@ None currently.
 
 ## Session Continuity
 
-**Last session:** January 28, 2026
-**Stopped at:** Completed 08-05-PLAN.md (Instance Management & Edit Modes)
+**Last session:** January 29, 2026
+**Stopped at:** Completed 09-01-PLAN.md (Analytics Database Schema)
 **Resume file:** None
-**Next action:** Phase 8 complete - ready for user testing and post-MVP planning
+**Next action:** Execute Plan 09-02: Analytics Computation Edge Function
 
 ---
 
@@ -196,4 +201,4 @@ None currently.
 
 ---
 
-*State updated: January 28, 2026*
+*State updated: January 29, 2026*
