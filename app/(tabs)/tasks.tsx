@@ -39,6 +39,40 @@ export default function TasksScreen() {
     }
   }, [profile?.household_id]);
 
+  // Apply timeframe filter for pending tasks
+  const applyTimeframeFilter = (tasks: Task[]) => {
+    if (filter.status !== 'pending' || !filter.timeframe) {
+      return tasks;
+    }
+
+    const now = new Date();
+    now.setHours(0, 0, 0, 0);
+
+    return tasks.filter(task => {
+      if (!task.due_date) return false;
+
+      const dueDate = new Date(task.due_date);
+      dueDate.setHours(0, 0, 0, 0);
+
+      switch (filter.timeframe) {
+        case 'today':
+          return dueDate.getTime() === now.getTime();
+        case 'week': {
+          const endOfWeek = new Date(now);
+          endOfWeek.setDate(endOfWeek.getDate() + 7);
+          return dueDate >= now && dueDate < endOfWeek;
+        }
+        case 'month': {
+          const endOfMonth = new Date(now);
+          endOfMonth.setMonth(endOfMonth.getMonth() + 1);
+          return dueDate >= now && dueDate < endOfMonth;
+        }
+        default:
+          return true;
+      }
+    });
+  };
+
   // Group recurring instances by parent_task_id
   const groupedTasks = (() => {
     const all = getFilteredTasks().filter(task => !task.archived_at);
@@ -46,21 +80,6 @@ export default function TasksScreen() {
     if (filter.view === 'recurring') {
       // Show only templates
       return all.filter(task => isRecurringTemplate(task));
-    }
-
-    // For "upcoming" filter, show all future tasks (any date after today)
-    if (filter.status === 'upcoming') {
-      const now = new Date();
-      now.setHours(0, 0, 0, 0); // Start of today
-
-      return all.filter(task => {
-        if (isRecurringTemplate(task)) return false;
-        if (!task.due_date) return false;
-
-        const dueDate = new Date(task.due_date);
-        dueDate.setHours(0, 0, 0, 0);
-        return dueDate > now && task.status === 'pending';
-      });
     }
 
     // For "all" view, hide templates and show instances
@@ -101,7 +120,7 @@ export default function TasksScreen() {
     return Array.from(tasksMap.values());
   })();
 
-  const filteredTasks = groupedTasks;
+  const filteredTasks = applyTimeframeFilter(groupedTasks);
 
   const handleTaskComplete = async (task: Task) => {
     if (task.status === 'completed') {
@@ -118,7 +137,7 @@ export default function TasksScreen() {
       style={styles.filterScrollView}
       contentContainerStyle={styles.filterRow}
     >
-      {(['all', 'upcoming', 'pending', 'completed', 'recurring'] as const).map((item) => (
+      {(['all', 'pending', 'completed', 'recurring'] as const).map((item) => (
         <TouchableOpacity
           key={item}
           style={[
@@ -148,6 +167,38 @@ export default function TasksScreen() {
     </ScrollView>
   );
 
+  const TimeframeFilter = () => (
+    <ScrollView
+      horizontal
+      showsHorizontalScrollIndicator={false}
+      style={styles.filterScrollView}
+      contentContainerStyle={styles.filterRow}
+    >
+      {(['today', 'week', 'month'] as const).map((timeframe) => (
+        <TouchableOpacity
+          key={timeframe}
+          style={[
+            styles.subfilterChip,
+            isDark && styles.subfilterChipDark,
+            filter.timeframe === timeframe && styles.subfilterChipActive,
+          ]}
+          onPress={() => {
+            setFilter({ timeframe });
+          }}
+        >
+          <Text
+            style={[
+              styles.subfilterChipText,
+              filter.timeframe === timeframe && styles.subfilterChipTextActive,
+            ]}
+          >
+            {timeframe === 'today' ? 'Today' : timeframe === 'week' ? 'This Week' : 'This Month'}
+          </Text>
+        </TouchableOpacity>
+      ))}
+    </ScrollView>
+  );
+
   if (!profile?.household_id) {
     return (
       <View style={[styles.container, isDark && styles.containerDark]}>
@@ -167,6 +218,7 @@ export default function TasksScreen() {
   return (
     <View style={[styles.container, isDark && styles.containerDark]}>
       <StatusFilter />
+      {filter.status === 'pending' && filter.view === 'all' && <TimeframeFilter />}
 
       {filteredTasks.length === 0 ? (
         <View style={[styles.emptyState, isDark && styles.cardDark]}>
@@ -174,14 +226,16 @@ export default function TasksScreen() {
           <Text style={[styles.emptyTitle, isDark && styles.textDark]}>
             {filter.view === 'recurring'
               ? 'No recurring tasks'
-              : filter.status === 'upcoming'
-              ? 'No upcoming tasks'
+              : filter.status === 'pending' && filter.timeframe
+              ? `No tasks ${filter.timeframe === 'today' ? 'today' : filter.timeframe === 'week' ? 'this week' : 'this month'}`
               : filter.status === 'all'
               ? 'No tasks yet'
               : `No ${filter.status} tasks`}
           </Text>
           <Text style={[styles.emptyDescription, isDark && styles.textMutedDark]}>
-            {filter.status === 'upcoming' ? 'All clear for the next week!' : 'Tap the + button to add your first task.'}
+            {filter.status === 'pending' && filter.timeframe
+              ? 'All clear for now!'
+              : 'Tap the + button to add your first task.'}
           </Text>
         </View>
       ) : (
@@ -266,6 +320,30 @@ const styles = StyleSheet.create({
     fontWeight: '500',
   },
   filterChipTextActive: {
+    color: '#FFFFFF',
+  },
+  subfilterChip: {
+    paddingHorizontal: 14,
+    paddingVertical: 6,
+    borderRadius: 16,
+    backgroundColor: '#F5EEEB', // Blush Gray
+    borderWidth: 1,
+    borderColor: '#E5D9D1',
+  },
+  subfilterChipDark: {
+    backgroundColor: '#3D2E25', // Dark surface
+    borderColor: '#4A3A2F',
+  },
+  subfilterChipActive: {
+    backgroundColor: '#6B8CAE', // Dusty Blue (secondary)
+    borderColor: '#6B8CAE',
+  },
+  subfilterChipText: {
+    fontSize: 13,
+    color: '#8A7F76', // Text muted
+    fontWeight: '500',
+  },
+  subfilterChipTextActive: {
     color: '#FFFFFF',
   },
   listContent: {

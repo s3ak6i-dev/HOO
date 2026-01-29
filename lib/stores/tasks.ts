@@ -12,9 +12,10 @@ import {
 import { useNotificationStore } from './notifications';
 
 type TaskFilter = {
-  status: TaskStatus | 'all' | 'upcoming';
+  status: TaskStatus | 'all';
   assignee: 'me' | 'partner' | 'all';
   view: 'all' | 'recurring'; // New: toggle between all tasks and recurring-only view
+  timeframe?: 'today' | 'week' | 'month'; // Subfilter for pending tasks
 };
 
 interface TaskState {
