@@ -244,3 +244,91 @@ export type HouseholdUpdate = UpdateTables<'households'>;
 export type TaskUpdate = UpdateTables<'tasks'>;
 export type HouseholdInvitationUpdate = UpdateTables<'household_invitations'>;
 export type RecurringExceptionUpdate = UpdateTables<'recurring_exceptions'>;
+
+// ============================================
+// ANALYTICS SNAPSHOT TYPES
+// Phase 9: Insights & Analytics Dashboard
+// ============================================
+
+/**
+ * Aggregated task completion metrics for a household
+ */
+export interface AnalyticsMetrics {
+  total_completed: number;
+  my_completed: number;
+  partner_completed: number;
+  total_created: number;
+  completion_velocity: number; // tasks/day trend
+  balance_percentage: number; // 0-100, 50 = perfect balance
+  streak_days: number;
+  avg_completion_time_hours: number | null;
+}
+
+/**
+ * Per-category breakdown item
+ */
+export interface CategoryBreakdownItem {
+  completed: number;
+  avg_time_hours: number;
+  my_share: number; // 0-1 percentage
+  partner_share: number; // 0-1 percentage
+}
+
+/**
+ * Category breakdown by category name
+ */
+export type CategoryBreakdown = Record<string, CategoryBreakdownItem>;
+
+/**
+ * AI-detected pattern in household task data
+ */
+export interface AIPattern {
+  type: 'imbalance_trend' | 'category_specialization' | 'velocity_change' | 'workload_spike' | 'completion_pattern';
+  severity: 'low' | 'medium' | 'high';
+  description: string;
+  confidence: number; // 0-1
+}
+
+/**
+ * AI-generated recommendation for household improvement
+ */
+export interface AIRecommendation {
+  action: string;
+  reason: string;
+  impact: 'low' | 'medium' | 'high';
+  ease: 'easy' | 'medium' | 'hard';
+}
+
+/**
+ * AI-generated insights for household analytics
+ */
+export interface AIInsights {
+  patterns: AIPattern[];
+  recommendations: AIRecommendation[];
+  burnout_risk: number; // 0-1, higher = more risk
+  overall_health: 'excellent' | 'good' | 'fair' | 'needs_attention';
+}
+
+/**
+ * Trend data for analytics snapshot
+ */
+export interface AnalyticsTrends {
+  velocity_change: number;
+  balance_shift: number;
+  week_over_week: number;
+}
+
+/**
+ * Pre-computed analytics snapshot for a household
+ */
+export interface AnalyticsSnapshot {
+  id: string;
+  household_id: string;
+  snapshot_date: string; // ISO date (YYYY-MM-DD)
+  snapshot_type: 'daily' | 'weekly' | 'monthly';
+  metrics: AnalyticsMetrics;
+  category_breakdown: CategoryBreakdown;
+  trends: AnalyticsTrends;
+  ai_insights: AIInsights;
+  created_at: string;
+}
