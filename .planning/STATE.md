@@ -13,9 +13,9 @@ See: `.planning/PROJECT.md` (updated January 2025)
 
 **Milestone:** v2.0 Post-MVP
 **Phase:** 9 of 9
-**Plan:** 3 of 5
+**Plan:** 4 of 5
 **Status:** Executing Phase 9
-**Last activity:** 2026-01-29 - Completed 09-03-PLAN.md (Analytics Store)
+**Last activity:** 2026-01-29 - Completed 09-04-PLAN.md (Dashboard UI Components)
 
 ```
 [✓] PROJECT.md created
@@ -28,11 +28,11 @@ See: `.planning/PROJECT.md` (updated January 2025)
 [✓] Phase 9 Plan 01 completed (Analytics Database Schema)
 [✓] Phase 9 Plan 02 completed (Analytics Edge Function)
 [✓] Phase 9 Plan 03 completed (Analytics Store)
-[ ] Phase 9 Plan 04 (Dashboard UI)
+[✓] Phase 9 Plan 04 completed (Dashboard UI Components)
 [ ] Phase 9 Plan 05 (AI Insights Integration)
 ```
 
-**Progress:** Phase 9: [███░░] 60% (3/5 plans complete)
+**Progress:** Phase 9: [████░] 80% (4/5 plans complete)
 
 ---
 
@@ -61,6 +61,14 @@ See: `.planning/PROJECT.md` (updated January 2025)
    - CategoryTrendChart with bar chart for per-category completion
    - Touch interaction, empty states, dark mode support
    - Commits: aeebe73, e13fb85, c871817
+
+10. **Plan 09-04 Completed** (January 29, 2026)
+    - Created InsightCard for AI-detected patterns with severity badges
+    - Created BurnoutRiskCard with balance health meter (inverted for positive framing)
+    - Created RecommendationCard with impact/ease indicators
+    - All components follow No-Nag principle with supportive language
+    - Dark mode support using brand colors
+    - Commits: 99fd3ed, 79f339e, 95fabc1
 
 ### January 2026 - Phase 8: Recurring Tasks
 
@@ -172,6 +180,9 @@ See: `.planning/PROJECT.md` (updated January 2025)
 | Separate insights store from analytics store | insights.ts for pre-computed, analytics.ts for real-time | Jan 2026 |
 | 7-day minimum for trend charts | Need enough data for meaningful patterns | Jan 2026 |
 | Type assertions for analytics_snapshots | Table not in generated types yet, explicit casting | Jan 2026 |
+| Supportive severity labels for insights | "Observation/Worth Noting/Attention" vs "Low/Medium/High" (No-Nag) | Jan 2026 |
+| Inverted risk meter | Lower risk = fuller meter for positive framing | Jan 2026 |
+| Flexible BurnoutRiskCard props | Accepts insights via props or fetches from store | Jan 2026 |
 
 ---
 
@@ -203,9 +214,9 @@ None currently.
 ## Session Continuity
 
 **Last session:** January 29, 2026
-**Stopped at:** Completed 09-03-PLAN.md (Analytics Store)
+**Stopped at:** Completed 09-04-PLAN.md (Dashboard UI Components)
 **Resume file:** None
-**Next action:** Execute Plan 09-04: Dashboard UI
+**Next action:** Execute Plan 09-05: AI Insights Integration
 
 ---
 
@@ -231,4 +242,4 @@ None currently.
 
 ---
 
-*State updated: January 29, 2026 - Plan 09-03 Complete*
+*State updated: January 29, 2026 - Plan 09-04 Complete*
