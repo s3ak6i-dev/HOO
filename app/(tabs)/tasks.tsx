@@ -48,18 +48,18 @@ export default function TasksScreen() {
       return all.filter(task => isRecurringTemplate(task));
     }
 
-    // For "upcoming" filter, show only next 7 days tasks
+    // For "upcoming" filter, show all future tasks (any date after today)
     if (filter.status === 'upcoming') {
       const now = new Date();
-      const nextWeek = new Date();
-      nextWeek.setDate(nextWeek.getDate() + 7);
+      now.setHours(0, 0, 0, 0); // Start of today
 
       return all.filter(task => {
         if (isRecurringTemplate(task)) return false;
         if (!task.due_date) return false;
 
         const dueDate = new Date(task.due_date);
-        return dueDate >= now && dueDate <= nextWeek && task.status === 'pending';
+        dueDate.setHours(0, 0, 0, 0);
+        return dueDate > now && task.status === 'pending';
       });
     }
 
