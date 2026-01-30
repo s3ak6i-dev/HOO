@@ -1,8 +1,8 @@
 # HOO Roadmap
 
 **Milestone:** v1.0 MVP (Complete) → v2.0 Post-MVP
-**Phases:** 8
-**Requirements:** 58 (54 v1 + 4 v2)
+**Phases:** 9
+**Requirements:** 63 (54 v1 + 4 v2 Phase 8 + 5 v2 Phase 9)
 
 ## Progress Overview
 
@@ -16,8 +16,9 @@
 | 6 | Notifications & Briefings | ✓ Complete | NOTIF-01 to NOTIF-05, BRIEF-01 to BRIEF-06 | 100% |
 | 7 | Load Balance & Polish | ✓ Complete | LOAD-01 to LOAD-04 | 100% |
 | 8 | Recurring Tasks & Automation | ✓ Complete | RECUR-01 to RECUR-04 | 100% |
+| 9 | Insights & Analytics Dashboard | ✓ Complete | INSIGHT-01 to INSIGHT-05 | 100% |
 
-**Total Progress:** 58/58 requirements (100%)
+**Total Progress:** 63/63 requirements (100%)
 
 ---
 
@@ -236,6 +237,39 @@ Plans:
 
 ---
 
+## Phase 9: Insights & Analytics Dashboard
+
+**Goal:** AI-powered analytics dashboard with pre-computed snapshots, trend charts, and actionable recommendations.
+
+**Depends on:** Phase 8 (Recurring Tasks)
+**Plans:** 5 plans in 3 waves
+
+Plans:
+- [x] 09-01-PLAN.md — Analytics snapshots database schema, TypeScript types (Wave 1)
+- [x] 09-02-PLAN.md — Edge Function for analytics computation, pg_cron job (Wave 1)
+- [x] 09-03-PLAN.md — Insights store, Victory Native trend charts (Wave 2)
+- [x] 09-04-PLAN.md — InsightCard, BurnoutRiskCard, RecommendationCard components (Wave 2)
+- [x] 09-05-PLAN.md — Main Insights screen with progressive disclosure (Wave 3)
+
+**Requirements:**
+- ✓ INSIGHT-01: Pre-computed daily analytics snapshots per household
+- ✓ INSIGHT-02: AI-generated insights with patterns and recommendations
+- ✓ INSIGHT-03: Balance trend visualization over 30 days
+- ✓ INSIGHT-04: Category breakdown with per-category trends
+- ✓ INSIGHT-05: Burnout risk indicator with supportive messaging (No-Nag)
+
+**Success Criteria:**
+✓ 1. Analytics snapshots generated daily via pg_cron
+✓ 2. AI insights show patterns with severity and confidence
+✓ 3. Burnout risk card uses neutral, supportive language
+✓ 4. Victory Native charts render at 60fps on mobile
+✓ 5. Progressive disclosure keeps dashboard scannable
+
+**Research:** ✅ Complete (.planning/phases/09-insights-analytics-dashboard/09-RESEARCH.md)
+**Verification:** ✅ Passed (9/9 must-haves verified)
+
+---
+
 ## Phase Dependencies
 
 ```
@@ -275,4 +309,4 @@ Phase 3: Voice   Phase 4: Partner ───────────────�
 ---
 
 *Roadmap created: January 2026*
-*Last updated: January 28, 2026 (Phase 8 complete - all 58 requirements implemented)*
+*Last updated: January 30, 2026 (Phase 9 complete - all 63 requirements implemented, v2.0 Post-MVP milestone complete)*
